@@ -268,13 +268,6 @@ input[type=text],input[type=search],select{border-radius:6px;background:rgba(150
   <div class="card glass" id="nearList"></div>
 </section>
 
-<section class="page" id="p-search">
-  <h1>Pangita</h1>
-  <input type="search" id="q" placeholder="Ngalan sa estasyon">
-  <h2>Nasod</h2><select id="country"><option value="">Tanang nasod</option></select>
-  <h2>Resulta</h2><div class="card glass" id="searchList"><div class="msg">Pag-type o pagpili ug nasod.</div></div>
-</section>
-
 <section class="page" id="p-music">
   <h1>Music</h1>
   <div class="chips" id="musicChips"></div>
@@ -401,6 +394,7 @@ const WALLS=[
  'radial-gradient(ellipse at 75% 40%,#8a2be2,transparent 55%),radial-gradient(ellipse at 15% 90%,#3b0a9e,transparent 55%),radial-gradient(ellipse at 40% 0%,#4b1280,transparent 50%),#12021f'];
 const T={"mouse": ["Mouse & hover", "Mouse ug hover", "Mouse at hover", "マウスとホバー"], "curStyle": ["Cursor", "Cursor", "Cursor", "カーソル"], "cNote": ["Music note", "Nota sa musika", "Nota ng musika", "音符"], "cNotes": ["Double note", "Doble nga nota", "Dobleng nota", "連符"], "cPhones": ["Headphones", "Headphones", "Headphones", "ヘッドホン"], "cDisc": ["Vinyl record", "Plaka", "Plaka", "レコード"], "cNormal": ["Normal cursor", "Normal nga cursor", "Normal na cursor", "通常のカーソル"], "curColor": ["Neon color", "Color sa neon", "Kulay ng neon", "ネオンの色"], "curSize": ["Cursor size", "Gidak-on sa cursor", "Laki ng cursor", "カーソルの大きさ"], "curGlow": ["Glow", "Kasiga", "Liwanag", "光の強さ"], "curTrail": ["Floating notes", "Naglutaw nga nota", "Lumulutang na nota", "音符の軌跡"], "hoverFx": ["Hover effect", "Hover effect", "Hover effect", "ホバー効果"], "hGlow": ["Neon glow", "Neon glow", "Neon glow", "ネオン発光"], "hLift": ["Pop up", "Mo-umbaw", "Umangat", "浮き上がり"],"changeBg": ["Change background", "Ilisi ang background", "Palitan ang background", "背景を変更"], "listen": ["Listen live", "Paminaw og live", "Makinig nang live", "ライブで聴く"], "stations": ["Stations", "Mga estasyon", "Mga istasyon", "ラジオ局"], "homePage": ["Home page", "Home page", "Home page", "ホーム画面"], "headline": ["Headline", "Ulohan", "Pamagat", "見出し"], "highlight": ["Highlight word", "Highlight nga pulong", "Naka-highlight", "強調する言葉"], "tagline": ["Tagline", "Tagline", "Tagline", "キャッチコピー"], "darkness": ["Purple tint", "Purple nga tint", "Purple na tint", "紫の濃さ"], "neon": ["Neon lights", "Neon nga suga", "Neon na ilaw", "ネオン"], "h1d": ["Feel the", "Bati-a ang", "Damhin ang", "音を"], "h2d": ["Music", "Musika", "Musika", "感じよう"], "h3d": ["Live radio from around the world", "Live nga radyo gikan sa tibuok kalibutan", "Live na radyo mula sa buong mundo", "世界中のライブラジオ"],"waveTitle": ["Sound wave", "Sound wave", "Sound wave", "サウンドウェーブ"], "wSize": ["Size", "Gidak-on", "Laki", "大きさ"], "wCount": ["Amount", "Gidaghanon", "Dami", "本数"], "wThick": ["Thickness", "Gibag-on", "Kapal", "太さ"], "wPos": ["Position", "Posisyon", "Posisyon", "位置"], "wBlur": ["Blur", "Blur", "Blur", "ぼかし"], "wAlpha": ["Opacity", "Katin-aw", "Linaw", "不透明度"], "wColors": ["Colors", "Mga color", "Mga kulay", "色"], "reset": ["Reset", "I-reset", "I-reset", "リセット"], "fonts": ["Fonts", "Fonts", "Fonts", "フォント"], "fontStyle": ["Font style", "Estilo sa font", "Estilo ng font", "書体"], "textSize": ["Text size", "Gidak-on sa letra", "Laki ng letra", "文字の大きさ"], "textColor": ["Text color", "Color sa letra", "Kulay ng letra", "文字の色"],"ytAsk":["Search a song or paste a link","Pangitaa ang kanta o i-paste ang link","Maghanap ng kanta o i-paste ang link","曲を検索、またはリンクを貼り付け"],"ytGoBtn":["Search / Play","Pangita / Play","Hanapin / Play","検索・再生"],"ytKeyTitle":["Search setup (free YouTube API key)","Setup sa search (libre nga YouTube API key)","Setup ng search (libreng YouTube API key)","検索の設定(無料のYouTube APIキー)"],"ytSteps":["1. Open Google Cloud (link below) and sign in with your Google account.\n2. Create a project, then enable \"YouTube Data API v3\".\n3. Go to Credentials → Create credentials → API key.\n4. Restrict the key to YouTube Data API v3 and to your website address.\n5. Paste the key here. It is saved on this device only.","1. Ablihi ang Google Cloud (link sa ubos) ug i-sign in ang Google account.\n2. Paghimo ug project, unya i-enable ang \"YouTube Data API v3\".\n3. Adto sa Credentials → Create credentials → API key.\n4. I-restrict ang key sa YouTube Data API v3 ug sa address sa imong website.\n5. I-paste ang key diri. Naa ra ni ma-save sa imong device.","1. Buksan ang Google Cloud (link sa ibaba) at mag-sign in.\n2. Gumawa ng project at i-enable ang \"YouTube Data API v3\".\n3. Pumunta sa Credentials → Create credentials → API key.\n4. I-restrict ang key sa YouTube Data API v3 at sa address ng website mo.\n5. I-paste ang key dito. Sa device mo lang ito mase-save.","1. 下のリンクからGoogle Cloudを開いてログインします。\n2. プロジェクトを作成し「YouTube Data API v3」を有効にします。\n3. 認証情報 → 認証情報を作成 → APIキー。\n4. キーの使用先をYouTube Data API v3とあなたのサイトに制限します。\n5. ここにキーを貼り付けます。この端末にのみ保存されます。"],"ytNeedKey":["Add your free API key to search inside MuZic.","Ibutang ang libre nga API key aron maka-search sulod sa MuZic.","Ilagay ang libreng API key para makapag-search sa MuZic.","MuZic内で検索するには無料のAPIキーを入力してください。"],"ytErr":["Search failed. Check your API key, or today's free limit is used up.","Wala mo-search. Susiha ang API key, o nahurot na ang libre nga limit karong adlawa.","Hindi nakapag-search. Suriin ang API key, o ubos na ang libreng limit ngayong araw.","検索できません。APIキーを確認してください。本日の無料枠を使い切った可能性もあります。"],"clearHist":["Clear history","Papasa ang history","Burahin ang history","履歴を消去"],"youtube":["YouTube","YouTube","YouTube","YouTube"],"ytPaste":["Paste a YouTube link","I-paste ang YouTube link","I-paste ang YouTube link","YouTubeのリンクを貼り付け"],"play":["Play","Play","Play","再生"],"ytFind":["Search on YouTube","Pangita sa YouTube","Maghanap sa YouTube","YouTubeで検索"],"ytHint":["Copy a video, live or playlist link from YouTube and paste it above.","Kopyaha ang link sa video, live o playlist sa YouTube unya i-paste sa taas.","Kopyahin ang link ng video, live o playlist sa YouTube at i-paste sa itaas.","YouTubeの動画・ライブ・再生リストのリンクを上に貼り付けてください。"],"ytBad":["That is not a YouTube link.","Dili na YouTube link.","Hindi iyan YouTube link.","YouTubeのリンクではありません。"],"ytWeb":["YouTube only plays when this page is opened from a website link (https), not from a downloaded file.","Ang YouTube mo-play lang kung giablihan ni gikan sa website link (https), dili gikan sa na-download nga file.","Tumutugtog lang ang YouTube kapag binuksan ito mula sa website link (https), hindi mula sa na-download na file.","YouTubeはダウンロードしたファイルでは再生できません。ウェブサイトのリンク(https)から開いてください。"],"motion":["Moving background","Gumagalaw nga background","Gumagalaw na background","動く背景"],"liquid":["Liquid hover","Liquid hover","Liquid hover","リキッド効果"],"fxBoth":["Colors + sound waves","Colors + sound waves","Kulay + sound waves","カラー+音波"],"fxColors":["Moving colors","Gumagalaw nga colors","Gumagalaw na kulay","動くカラー"],"fxWaves":["Sound waves","Sound waves","Sound waves","音波"],"retry":["Try again","Sulayi pag-usab","Subukan ulit","再試行"],"home": ["Home", "Home", "Home", "ホーム"], "globe": ["Globe", "Globo", "Globo", "地球儀"], "search": ["Search", "Pangita", "Hanapin", "検索"], "favs": ["Favorites", "Paborito", "Paborito", "お気に入り"], "settings": ["Settings", "Settings", "Settings", "設定"], "radio": ["Radio", "Radyo", "Radyo", "ラジオ"], "world": ["World", "Kalibutan", "Mundo", "世界"], "morning": ["Good morning", "Maayong buntag", "Magandang umaga", "おはようございます"], "afternoon": ["Good afternoon", "Maayong hapon", "Magandang hapon", "こんにちは"], "evening": ["Good evening", "Maayong gabii", "Magandang gabi", "こんばんは"], "dragHint": ["Drag the globe and aim the circle at a green dot", "I-drag ang globo, itapad ang lingin sa lunhaw nga tuldok", "I-drag ang globo at itapat ang bilog sa berdeng tuldok", "地球儀を回して、円を緑の点に合わせてください"], "near": ["Near the circle", "Duol sa lingin", "Malapit sa bilog", "円の近く"], "noneHere": ["No stations here", "Walay estasyon diri", "Walang istasyon dito", "この付近に局はありません"], "moveGlobe": ["Move the globe.", "Ibalhin ang globo.", "Igalaw ang globo.", "地球儀を動かしてください。"], "loadingWorld": ["Loading stations around the world…", "Nag-load sa mga estasyon sa kalibutan…", "Nilo-load ang mga istasyon sa mundo…", "世界中の局を読み込み中…"], "globeFail": ["Could not load. Switch tabs and come back.", "Dili ma-load. Balik sa laing tab unya diri pag-usab.", "Hindi ma-load. Lumipat ng tab at bumalik.", "読み込めません。別のタブに移動してから戻ってください。"], "stationName": ["Station name", "Ngalan sa estasyon", "Pangalan ng istasyon", "局名"], "country": ["Country", "Nasod", "Bansa", "国"], "allCountries": ["All countries", "Tanang nasod", "Lahat ng bansa", "すべての国"], "results": ["Results", "Resulta", "Resulta", "結果"], "searchHint": ["Type a name or pick a country.", "Pag-type o pagpili ug nasod.", "Mag-type o pumili ng bansa.", "局名を入力するか、国を選んでください。"], "recent": ["Recently played", "Bag-ong gipaminaw", "Kamakailang pinakinggan", "最近再生した局"], "favHint": ["Tap ♥ to save a station.", "Pindota ang ♥ aron ma-save.", "Pindutin ang ♥ para i-save.", "♥を押すと保存できます。"], "nothing": ["Nothing yet.", "Wala pa.", "Wala pa.", "まだありません。"], "noResults": ["No stations found.", "Walay nakit-an.", "Walang nakita.", "局が見つかりません。"], "loading": ["Loading…", "Nag-load…", "Naglo-load…", "読み込み中…"], "offline": ["Cannot reach the server. Check your internet and try again.", "Dili maabot ang server. Susiha ang internet, unya sulayi pag-usab.", "Hindi maabot ang server. Suriin ang internet at subukan ulit.", "サーバーに接続できません。インターネットを確認してください。"], "connecting": ["Connecting…", "Nagkonek…", "Kumokonekta…", "接続中…"], "tapPlay": ["Press ▶", "Pindota ang ▶", "Pindutin ang ▶", "▶を押してください"], "failed": ["This station will not play. Try another (⏭).", "Dili mo-play kining estasyona. Sulayi ang lain (⏭).", "Ayaw tumugtog ng istasyong ito. Subukan ang iba (⏭).", "この局は再生できません。別の局をお試しください(⏭)。"], "live": ["● LIVE", "● LIVE", "● LIVE", "● ライブ"], "paused": ["Paused", "Gi-pause", "Naka-pause", "一時停止中"], "buffering": ["Buffering…", "Nag-buffer…", "Nagba-buffer…", "バッファ中…"], "profile": ["Profile", "Profile", "Profile", "プロフィール"], "yourName": ["Your name", "Imong ngalan", "Pangalan mo", "名前"], "bio": ["Bio", "Bio", "Bio", "自己紹介"], "user": ["User", "User", "User", "ユーザー"], "addUser": ["+ New user", "+ Bag-ong user", "+ Bagong user", "+ ユーザーを追加"], "delete": ["Delete", "Papasa", "Burahin", "削除"], "background": ["Background", "Background", "Background", "背景"], "ownPhoto": ["Use your own picture", "Gamit ug kaugalingong picture", "Gumamit ng sariling larawan", "自分の写真を使う"], "appearance": ["Appearance", "Hitsura", "Itsura", "外観"], "accent": ["Accent", "Accent", "Accent", "テーマ色"], "blur": ["Glass blur", "Glass blur", "Glass blur", "ぼかし"], "white": ["Glass tint", "Glass puti", "Puti ng glass", "ガラスの濃さ"], "light": ["Light mode", "Light mode", "Light mode", "ライトモード"], "audio": ["Audio", "Audio", "Audio", "オーディオ"], "waveform": ["Waveform", "Waveform", "Waveform", "波形"], "bars": ["Bars", "Bars", "Bars", "バー"], "line": ["Line", "Linya", "Linya", "ライン"], "dots": ["Dots", "Tuldok", "Tuldok", "ドット"], "volume": ["Volume", "Volume", "Volume", "音量"], "sleep": ["Sleep timer", "Sleep timer", "Sleep timer", "スリープタイマー"], "off": ["Off", "Off", "Off", "オフ"], "language": ["Language", "Pinulongan", "Wika", "言語"], "about": ["Stations from Radio Browser (radio-browser.info).\nProfiles and settings stay on your device.", "Mga estasyon gikan sa Radio Browser (radio-browser.info).\nAng profile ug settings naa ra sa imong device.", "Mga istasyon mula sa Radio Browser (radio-browser.info).\nNasa device mo lang ang profile at settings.", "局の情報は Radio Browser (radio-browser.info) から。\nプロフィールと設定はこの端末に保存されます。"], "storageFull": ["Storage is full. Use a smaller picture.", "Puno na ang storage. Gamit ug mas gamay nga picture.", "Puno na ang storage. Gumamit ng mas maliit na larawan.", "保存容量がいっぱいです。小さい画像を使ってください。"], "needUser": ["You need at least one user.", "Kinahanglan naay usa ka user.", "Kailangan ng kahit isang user.", "ユーザーは1人以上必要です。"], "confirmDel": ["Delete user", "Papason ang user", "Burahin ang user", "ユーザーを削除"], "popular": ["Popular", "Sikat", "Sikat", "人気"], "ph": ["Philippines", "Pinas", "Pilipinas", "フィリピン"]};
 Object.assign(T,{"music":["Music","Musika","Musika","音楽"],"songName":["Song or artist","Kanta o artist","Kanta o artist","曲名またはアーティスト"],"musicHint":["Pick a source, then search a song or artist. iTunes plays 30-second previews. For YouTube, type and press Enter.","Pagpili ug source, unya pangita ug kanta o artist. Ang iTunes 30 segundos nga preview ra. Sa YouTube, i-type ug pindota ang Enter.","Pumili ng source, saka maghanap ng kanta o artist. 30 segundo na preview lang ang iTunes. Sa YouTube, i-type at pindutin ang Enter.","ソースを選んで曲やアーティストを検索。iTunesは30秒のプレビューです。YouTubeは入力してEnterを押してください。"],"jamTitle":["Jamendo setup (free client ID)","Setup sa Jamendo (libre nga client ID)","Setup ng Jamendo (libreng client ID)","Jamendoの設定(無料のクライアントID)"],"jamSteps":["1. Sign up at devportal.jamendo.com.\n2. Create an app to get a client ID.\n3. Paste it here. It is saved on this device only.","1. Mag-sign up sa devportal.jamendo.com.\n2. Paghimo ug app aron makakuha ug client ID.\n3. I-paste diri. Naa ra ni ma-save sa imong device.","1. Mag-sign up sa devportal.jamendo.com.\n2. Gumawa ng app para makakuha ng client ID.\n3. I-paste dito. Sa device mo lang ito mase-save.","1. devportal.jamendo.com に登録します。\n2. アプリを作成してクライアントIDを取得します。\n3. ここに貼り付けます。この端末にのみ保存されます。"],"jamNeed":["Add your free Jamendo client ID to search.","Ibutang ang libre nga Jamendo client ID aron maka-search.","Ilagay ang libreng Jamendo client ID para makapag-search.","検索するには無料のJamendoクライアントIDを入力してください。"]});
+T.scHint=["Paste a SoundCloud track or playlist link, then press Enter.","I-paste ang link sa SoundCloud nga kanta o playlist, unya pindota ang Enter.","I-paste ang link ng SoundCloud na kanta o playlist, saka pindutin ang Enter.","SoundCloudの曲またはプレイリストのリンクを貼り付けてEnterを押してください。"];
 const LANGS=['en','ceb','tl','ja'];
 const t=k=>T[k][Math.max(0,LANGS.indexOf(me.lang))];
 const tx=(e,k,extra='')=>{e.dataset.t=k;e.dataset.x=extra;e.textContent=t(k)+extra;return e};
@@ -419,10 +413,19 @@ let me=db.users[db.cur]||db.users[0];
 function save(){try{localStorage.setItem('radyo',JSON.stringify(db))}catch(e){alert(t('storageFull'))}}
 
 /* ---------- API ---------- */
-let servers=['de1','all','de2'].map(s=>`https://${s}.api.radio-browser.info`);
+let servers=['de1','de2','fi1','nl1','at1'].map(s=>`https://${s}.api.radio-browser.info`),discovered=null;
+async function discover(){
+  try{
+    const r=await fetch('https://all.api.radio-browser.info/json/servers');
+    const names=[...new Set((await r.json()).map(x=>x.name).filter(n=>/^[\w-]+\.api\.radio-browser\.info$/.test(n||'')))];
+    if(names.length)servers=names.map(n=>'https://'+n).sort(()=>Math.random()-.5);
+  }catch(e){}
+}
 async function api(path){
+  if(!discovered)discovered=discover();
+  await discovered;
   for(let i=0;i<servers.length;i++){
-    try{const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);
+    try{const c=new AbortController(),t=setTimeout(()=>c.abort(),9000);
       const r=await fetch(servers[0]+path,{signal:c.signal});clearTimeout(t);
       if(r.ok)return await r.json();}catch(e){}
     servers.push(servers.shift());
@@ -464,6 +467,7 @@ function renderFavs(){renderList($('#favList'),me.favs,'favHint');renderList($('
 
 /* ---------- player ---------- */
 const dry=new Audio(),wet=new Audio();wet.crossOrigin='anonymous';
+let scw=null,scDur=0,scOn=false;
 let ctx=null,analyser=null,freq=null,silent=0,audio=dry,tries=[],cur=null,queue=[],hls=null,sleepTimer,watchdog;
 function status(k){tx($('#state'),k)}
 function play(s,list){
@@ -474,7 +478,7 @@ function play(s,list){
   const urls=[...new Set([s.url,s.alt].filter(Boolean))];
   tries=[...urls.map(u=>[u,s.hls==1||/\.m3u8/i.test(u)]),...urls.map(u=>[u,true])];
   if(canAnalyse())tries=[...tries.slice(0,urls.length).map(x=>[...x,wet]),...tries];
-  status('connecting');attempt();
+  status('connecting');if(s.sc)scPlay(s);else{scStop();attempt()}
   $('#mini').classList.add('show');$('#mini b').textContent=s.name;$('#mini small').textContent=sub(s);
   $('#bigName').textContent=s.name;$('#bigSub').textContent=[sub(s),s.codec,s.bitrate?s.bitrate+' kbps':''].filter(Boolean).join(' · ');
   setArt($('#miniArt'),s);setArt($('#bigArt'),s);$('#bigHeart').classList.toggle('on',isFav(s));$('#mHeart').classList.toggle('on',isFav(s));
@@ -509,8 +513,8 @@ function attempt(){
 }
 function start(){audio.play().catch(e=>{if(e.name==='NotAllowedError')status('tapPlay')})}
 function fail(){status('failed');ui(false)}
-function toggle(){if(!cur)return;if(audio.paused){if(cur.src&&audio.getAttribute('src'))start();else play(cur)}else audio.pause()}
-function step(d){if(!queue.length||!cur)return;const i=queue.findIndex(s=>s.id===cur.id);play(queue[(i+d+queue.length)%queue.length])}
+function toggle(){if(!cur)return;if(cur.sc){if(scw)scw.toggle();else play(cur);return}if(audio.paused){if(cur.src&&audio.getAttribute('src'))start();else play(cur)}else audio.pause()}
+function step(d){if(!queue.length||!cur)return;if(cur.sc&&scw){d>0?scw.next():scw.prev();return}const i=queue.findIndex(s=>s.id===cur.id);play(queue[(i+d+queue.length)%queue.length])}
 function ui(on){app.classList.toggle('spinning',on);$('#heroPlay').textContent=on?'⏸':'▶';$('#miniPlay').textContent=$('#bigPlay').textContent=$('#mPlay').textContent=on?'⏸':'▶'}
 for(const a of[dry,wet]){
   const on=(name,fn)=>a.addEventListener(name,()=>{if(a===audio)fn()});
@@ -523,7 +527,7 @@ for(const a of[dry,wet]){
 /* ---------- music player bar ---------- */
 const fmt=x=>{x=isFinite(x)?Math.floor(x):0;return String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0')};
 function tick(){
-  if(!cur||!cur.src)return;
+  if(!cur||!cur.src||cur.sc)return;
   const d=audio.duration,t=audio.currentTime,f=isFinite(d)&&d?t/d:0;
   $('#seek').value=f*1000;$('#seek').style.setProperty('--p',f*100+'%');$('#mini').style.setProperty('--pn',f);
   $('#tCur').textContent=fmt(t);$('#tTot').textContent=fmt(d);
@@ -533,10 +537,48 @@ for(const a of[dry,wet]){
   a.addEventListener('loadedmetadata',()=>{if(a===audio)tick()});
   a.addEventListener('ended',()=>{if(a===audio&&cur&&cur.src)step(1)});
 }
-$('#seek').oninput=e=>{const d=audio.duration;if(isFinite(d)&&d){audio.currentTime=e.target.value/1000*d;tick()}};
+$('#seek').oninput=e=>{if(cur&&cur.sc){if(scw&&scDur)scw.seekTo(e.target.value/1000*scDur);return}const d=audio.duration;if(isFinite(d)&&d){audio.currentTime=e.target.value/1000*d;tick()}};
 $('#mPlay').onclick=toggle;$('#mPrev').onclick=()=>step(-1);$('#mNext').onclick=()=>step(1);
 $('#mHeart').onclick=()=>cur&&toggleFav(cur);
 $('#mQueue').onclick=()=>{$('#player').classList.remove('open');go('music')};
+
+/* ---------- SoundCloud widget ---------- */
+function scStop(){scOn=false;try{if(scw)scw.pause()}catch(e){}}
+function scInfo(x){
+  scDur=x.duration||0;
+  if(!cur||!cur.sc)return;
+  cur.name=x.title||cur.name;cur.state=(x.user&&x.user.username)||cur.state;
+  const a=x.artwork_url||(x.user&&x.user.avatar_url);if(a)cur.icon=a.replace('-large','-t300x300');
+  $('#mini b').textContent=cur.name;$('#mini small').textContent=sub(cur);
+  $('#bigName').textContent=cur.name;$('#bigSub').textContent=sub(cur);
+  setArt($('#miniArt'),cur);setArt($('#bigArt'),cur);
+  if('mediaSession'in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:cur.name,artist:cur.state||'',artwork:cur.icon?[{src:cur.icon}]:[]});
+  save();renderFavs();
+}
+function scTick(e){
+  const f=e.relativePosition||0;
+  $('#seek').value=f*1000;$('#seek').style.setProperty('--p',f*100+'%');$('#mini').style.setProperty('--pn',f);
+  $('#tCur').textContent=fmt((e.currentPosition||0)/1000);$('#tTot').textContent=fmt(scDur/1000);
+}
+function scPlay(s){
+  dry.pause();wet.pause();clearTimeout(watchdog);tries=[];if(hls){hls.destroy();hls=null}
+  scDur=0;
+  if(!window.SC){status('failed');return}
+  const ready=()=>{scw.setVolume(me.vol);scw.getCurrentSound(x=>x&&scInfo(x))};
+  if(!scw){
+    const f=el('iframe');f.allow='autoplay';f.setAttribute('aria-hidden','true');
+    f.style.cssText='position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none;border:0';
+    f.src='https://w.soundcloud.com/player/?auto_play=true&url='+encodeURIComponent(s.url);
+    document.body.append(f);scw=SC.Widget(f);
+    const E=SC.Widget.Events;
+    scw.bind(E.READY,ready);
+    scw.bind(E.PLAY,()=>{if(cur&&cur.sc){scOn=true;ui(true);status('live');scw.getCurrentSound(x=>x&&scInfo(x))}});
+    scw.bind(E.PAUSE,()=>{if(cur&&cur.sc){scOn=false;ui(false);status('paused')}});
+    scw.bind(E.FINISH,()=>{if(cur&&cur.sc){scOn=false;ui(false)}});
+    scw.bind(E.PLAY_PROGRESS,e=>{if(cur&&cur.sc)scTick(e)});
+    scw.bind(E.ERROR,()=>{if(cur&&cur.sc)fail()});
+  }else scw.load(s.url,{auto_play:true,callback:ready});
+}
 
 /* ---------- sound levels (0..1) ---------- */
 const playing=()=>!audio.paused&&audio.readyState>2;
@@ -554,7 +596,7 @@ function levels(n,time){
     if(silent<120)return out;
   }
   // dili mabasa ang tunog: simulated nga beat
-  const on=playing()||$('#ytBox').classList.contains('show');
+  const on=playing()||scOn||$('#ytBox').classList.contains('show');
   const beat=Math.pow(1-(time*1.97%1),3);
   for(let i=0;i<n;i++){
     const wob=Math.abs(Math.sin(i*.9+time*5.3)*Math.sin(i*.37-time*3.1));
@@ -565,7 +607,7 @@ function levels(n,time){
 
 $('#miniPlay').onclick=$('#bigPlay').onclick=toggle;
 $('#miniPrev').onclick=()=>step(-1);$('#miniNext').onclick=()=>step(1);
-$('#barVol').oninput=e=>{me.vol=+e.target.value;$('#vol').value=me.vol;save();apply()};
+$('#barVol').oninput=e=>{me.vol=+e.target.value;if(scw)scw.setVolume(me.vol);$('#vol').value=me.vol;save();apply()};
 $('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
 $('#bigHeart').onclick=()=>cur&&toggleFav(cur);
 $('#miniArt').onclick=$('#miniText').onclick=()=>$('#player').classList.add('open');
@@ -728,7 +770,14 @@ async function loadGlobe(){
     land=polys.flat().map(ring=>ring.flatMap(i=>i<0?arcs[~i].slice().reverse():arcs[i]));drawGlobe();
   }).catch(()=>{});
   msg($('#nearList'),'loadingWorld');
-  try{points=(await find({has_geo_info:true,limit:4000})).filter(p=>p.lat!=null&&p.lon!=null);move()}
+  try{
+    const cc=['PH','JP','KR','US','GB','DE','FR','BR','IN','ID','AU','CA'];
+    const res=await Promise.allSettled([find({has_geo_info:true,limit:2500}),...cc.map(c=>find({has_geo_info:true,countrycode:c,limit:250}))]);
+    const seen=new Set();points=[];
+    res.forEach(r=>{if(r.status==='fulfilled')r.value.forEach(p=>{if(p.lat!=null&&p.lon!=null&&!seen.has(p.id)){seen.add(p.id);points.push(p)}})});
+    if(!points.length)throw new Error('empty');
+    move();
+  }
   catch(e){globeLoaded=false;msg($('#nearList'),'globeFail')}
 }
 
@@ -829,14 +878,19 @@ async function musicLoad(){
   const q=$('#mq').value.trim(),box=$('#musicList');
   $('#jamSetup').hidden=msrc!=='Jamendo';
   if(msrc==='YouTube'){if(!q){msg(box,'musicHint');return}$('#ytUrl').value=q;go('youtube');searchYt(q);return}
+  if(msrc==='SoundCloud'){
+    if(!/^https?:\/\/(\w+\.)?soundcloud\.com\//i.test(q)){msg(box,'scHint');return}
+    let nm='SoundCloud';try{nm=decodeURIComponent(q.split('?')[0].replace(/\/$/,'').split('/').pop()).replace(/-/g,' ')}catch(e){}
+    const s=trk('SoundCloud',q,nm,'','',q,'SoundCloud');s.sc=true;renderList(box,[s]);play(s,[s]);return
+  }
   if(msrc==='Jamendo'&&!db.jamKey){msg(box,'jamNeed');$('#jamSetup').open=true;return}
   const id=++mid;msg(box,'loading');
   try{const list=await SRC[msrc](q);if(id===mid)renderList(box,list)}
   catch(e){if(id===mid)msg(box,'offline')}
 }
 function musicInit(){if(!minit){minit=true;musicLoad()}}
-['Audius','Jamendo','iTunes','YouTube'].forEach((n,i)=>{const c=el('button','chip glass mc'+(i?'':' on'),n);c.onclick=()=>{document.querySelectorAll('.mc').forEach(x=>x.classList.toggle('on',x===c));msrc=n;musicLoad()};$('#musicChips').append(c)});
-$('#mq').oninput=()=>{if(msrc==='YouTube')return;clearTimeout(mtimer);mtimer=setTimeout(musicLoad,450)};
+['Audius','Jamendo','iTunes','SoundCloud','YouTube'].forEach((n,i)=>{const c=el('button','chip glass mc'+(i?'':' on'),n);c.onclick=()=>{document.querySelectorAll('.mc').forEach(x=>x.classList.toggle('on',x===c));msrc=n;musicLoad()};$('#musicChips').append(c)});
+$('#mq').oninput=()=>{if(msrc==='YouTube'||msrc==='SoundCloud')return;clearTimeout(mtimer);mtimer=setTimeout(musicLoad,450)};
 $('#mq').onkeydown=e=>{if(e.key==='Enter'){clearTimeout(mtimer);musicLoad()}};
 $('#jamKey').value=db.jamKey||'';
 $('#jamKey').oninput=e=>{db.jamKey=e.target.value.trim();save();clearTimeout(mtimer);mtimer=setTimeout(musicLoad,700)};
@@ -845,7 +899,6 @@ $('#jamKey').oninput=e=>{db.jamKey=e.target.value.trim();save();clearTimeout(mti
 const TABS=[
  ['home','Home','<path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/>'],
  ['globe','Globo','<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/>'],
- ['search','Pangita','<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>'],
  ['music','Music','<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>'],
  ['favs','Paborito','<path d="M12 21C-6 9 6-2 12 7c6-9 18 2 0 14z"/>'],
  ['youtube','YouTube','<rect x="3" y="5" width="18" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/>'],
@@ -863,35 +916,23 @@ document.querySelector('[data-go]').onclick=()=>go('settings');
 const CHIPS=[['ph',{countrycode:'PH'}],['popular',{}],['Japan',{countrycode:'JP'}],['Korea',{countrycode:'KR'}],['USA',{countrycode:'US'}],['UK',{countrycode:'GB'}],['Pop',{tag:'pop'}],['Rock',{tag:'rock'}],['OPM',{tag:'opm'}],['Lofi',{tag:'lofi'}],['News',{tag:'news'}]];
 CHIPS.forEach(([label,p],i)=>{const c=el('button','chip glass'+(i?'':' on'),label);if(T[label])tx(c,label);c.onclick=()=>{document.querySelectorAll('#chips .chip').forEach(x=>x.classList.toggle('on',x===c));load($('#homeList'),p)};$('#chips').append(c)});
 
-let searchTimer;
-function search(){
-  clearTimeout(searchTimer);searchTimer=setTimeout(()=>{
-    const p={},q=$('#q').value.trim(),c=$('#country').value;if(q)p.name=q;if(c)p.countrycode=c;
-    if(q||c)load($('#searchList'),p);
-  },400);
-}
-$('#q').oninput=$('#country').onchange=search;
-api('/json/countries').then(cs=>cs.filter(c=>c.iso_3166_1&&c.name).sort((a,b)=>a.name.localeCompare(b.name)).forEach(c=>{const o=el('option','',`${c.name} (${c.stationcount})`);o.value=c.iso_3166_1;$('#country').append(o)})).catch(()=>{});
 
 /* ---------- language ---------- */
 function mark(sel,keys){document.querySelectorAll(sel).forEach((e,i)=>{if(keys[i])e.dataset.t=keys[i]})}
-mark('.page h1',['stations','world','search','music','favs','youtube','settings']);
+mark('.page h1',['stations','world','music','favs','youtube','settings']);
 document.querySelectorAll('#p-youtube h2')[1].dataset.t='recent';mark('#ytGo',['ytGoBtn']);mark('#ytKeyTitle',['ytKeyTitle']);mark('#ytSteps',['ytSteps']);mark('#ytResTitle',['results']);mark('#ytClear',['clearHist']);mark('#ytFind',['ytFind']);
 mark('#nearTitle',['dragHint']);
-mark('#p-search h2',['country','results']);
 mark('#p-favs h2',['recent']);
 mark('#p-settings h2',['profile','background','appearance','language','audio']);
 mark('#p-settings .row label',['user','accent','blur','white','light','motion','liquid','language','volume','sleep']);
 mark('#sleep option',['off']);
 mark('#bgfx option',['fxBoth','fxColors','fxWaves','off']);
-mark('#country option',['allCountries']);
-mark('#searchList .msg',['searchHint']);
 mark('#p-settings > .msg',['about']);
 mark('#addUser',['addUser']);mark('#delUser',['delete']);mark('#upWall',['ownPhoto']);
 function applyLang(){
   document.documentElement.lang=me.lang||'en';
   document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t)+(e.dataset.x||''));
-  $('#q').placeholder=t('stationName');$('#mq').placeholder=t('songName');$('#ytUrl').placeholder=t('ytAsk');$('#ytKey').placeholder='API key';$('#name').placeholder=t('yourName');$('#bio').placeholder=t('bio');
+  $('#mq').placeholder=t('songName');$('#ytUrl').placeholder=t('ytAsk');$('#ytKey').placeholder='API key';$('#name').placeholder=t('yourName');$('#bio').placeholder=t('bio');
 }
 const FONTS={System:false,Inter:true,Serif:false,Mono:false,Poppins:true,Montserrat:true,Quicksand:true,Orbitron:true,'Bebas Neue':true,Pacifico:true};
 Object.keys(FONTS).forEach(n=>$('#font').append(el('option','',n)));
@@ -984,5 +1025,6 @@ addEventListener('resize',()=>{if($('#p-globe').classList.contains('active'))dra
 fillForm();apply();renderFavs();go('home');load($('#homeList'),CHIPS[0][1]);drawWave();drawFx();drawGoop();
 </script>
 <script async src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
+<script async src="https://w.soundcloud.com/player/api.js"></script>
 </body>
 </html>
