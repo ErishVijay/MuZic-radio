@@ -274,11 +274,49 @@ input[type=text],input[type=search],select{border-radius:6px;background:rgba(150
  #plName{font-size:calc(24px * var(--fs))}
  #library #homeList{overflow:visible;max-height:none}
 }
+/* ===== lyrics + singer background ===== */
+#artBg{position:absolute;inset:0;z-index:-2;pointer-events:none;opacity:0;transition:opacity .8s;overflow:hidden}
+#artBg .ab{position:absolute;inset:-6%;background-size:cover;background-position:center;opacity:0;transition:opacity 1.1s;filter:blur(var(--abBlur,10px)) brightness(calc(1 - var(--abDim,.45)))}
+#artBg .ab.on{opacity:1}
+#app.ab-app.hasart #shade{opacity:.5}
+#app.ab-app.hasart #artBg,#app.ab-player.hasart.pOpen #artBg{opacity:1}
+#player::before{content:"";position:absolute;inset:-6%;z-index:-1;background:var(--abImg) center/cover no-repeat;filter:blur(var(--abBlur,10px)) brightness(calc(1 - var(--abDim,.45)));opacity:0;transition:opacity .9s;pointer-events:none}
+#app.hasart.pOpen:is(.ab-player,.ab-app) #player::before{opacity:1}
+#npLine{margin-top:8px;font-size:calc(14px * var(--fs));color:#e3b6ff;overflow-wrap:anywhere}
+#lyrBtn{position:absolute;top:18px;left:24px;z-index:3;padding:7px 18px;border-radius:40px;font-size:calc(13px * var(--fs))}
+#lyrBtn.on{background:linear-gradient(90deg,#7b2ff7,#c13cf0);color:#fff}
+#lyr{display:none;position:absolute;right:max(24px,3vw);top:72px;bottom:30px;width:min(46vw,580px);border-radius:16px;overflow:hidden;flex-direction:column;text-align:left}
+#player>#lyr{max-width:none}
+#player.withLyr #lyr{display:flex}
+#player.withLyr{padding-right:min(50vw,620px)}
+#lyr.p-clear{background:none;border-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
+#lyr.p-dark{background:rgba(0,0,0,.5)}
+#lyrHead{display:flex;align-items:center;gap:8px;padding:14px 18px 2px;font-size:calc(12px * var(--fs));letter-spacing:.14em;text-transform:uppercase;color:#d9b3ff}
+#lyrTitle{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#lyrTools{display:flex;align-items:center;gap:6px}
+#lyrTools button{width:26px;height:26px;border-radius:50%;background:rgba(150,100,220,.28);color:var(--fg);font-size:16px}
+#lyrOffV{font-size:11px;min-width:34px;text-align:center;letter-spacing:0}
+#lyrNote{padding:0 18px;font-size:calc(11px * var(--fs));color:var(--dim);min-height:14px}
+#lyrBody{position:relative;flex:1;min-height:0;overflow-y:auto;padding:80px 22px;scrollbar-width:none;font-family:var(--lf,inherit);text-align:var(--lal,left);-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
+.lmsg{font-size:calc(15px * var(--fs));color:var(--dim);text-align:center;padding:0 12px;font-family:var(--font)}
+.ll{font-size:var(--ls,26px);line-height:var(--lsp,1.7);font-weight:600;color:var(--ld,#d9b3ff);opacity:var(--lo,.4);margin:.3em 0;transition:all .5s ease;transform-origin:var(--lorg,center left);cursor:pointer;overflow-wrap:anywhere}
+.ll.gap{opacity:.25;font-size:.7em}
+.ll.on{color:var(--lc,#fff);opacity:1;text-shadow:0 0 var(--lg,0px) var(--lc,#fff)}
+#lyr[data-fx=focus] .ll{filter:blur(var(--lbl,0px));transform:scale(.94)}
+#lyr[data-fx=focus] .ll.on{filter:none;transform:scale(1.05)}
+#lyr[data-fx=pop] .ll.on{transform:scale(1.14);transition-timing-function:cubic-bezier(.2,1.8,.4,1)}
+#lyr[data-fx=karaoke] .ll.on{background:linear-gradient(90deg,var(--lc) var(--pg,0%),var(--ld) var(--pg,0%));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:none}
+#lyr:not([data-fx=focus]) .ll{filter:none}
+#lyr.plain .ll{opacity:.92;color:var(--lc,#fff);transform:none;filter:none;cursor:default;text-shadow:0 0 calc(var(--lg,0px) * .5) var(--lc,#fff)}
+@media (max-width:900px){
+ #player.withLyr{padding-right:24px}
+ #lyr{position:static;width:100%;height:52vh;margin-top:18px;flex:none}
+}
 </style>
 </head>
 <body>
 <div id="app">
-<div id="wall"></div><div id="shade"></div><canvas id="fx"></canvas><canvas id="wv"></canvas>
+<div id="wall"></div><div id="artBg"><div class="ab"></div><div class="ab"></div></div><div id="shade"></div><canvas id="fx"></canvas><canvas id="wv"></canvas>
 <svg width="0" height="0" style="position:absolute"><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="9"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9"/></filter></svg>
 <div id="goop"></div>
 <div id="cursor" aria-hidden="true"><i></i><span></span></div>
@@ -397,6 +435,30 @@ input[type=text],input[type=search],select{border-radius:6px;background:rgba(150
     <div class="row"><label data-t="curTrail">Floating notes</label><input type="checkbox" id="curTrail"></div>
     <div class="row"><label data-t="hoverFx">Hover effect</label><select id="hoverFx"><option value="glow" data-t="hGlow">Neon glow</option><option value="lift" data-t="hLift">Pop up</option><option value="off" data-t="off">Off</option></select></div>
   </div>
+  <h2 data-t="lyrics">Lyrics</h2>
+  <div class="card glass">
+    <div class="row"><label data-t="lyShow">Show lyrics</label><input type="checkbox" id="lyrOn"></div>
+    <div class="row"><label data-t="lyPreset">Style</label><select id="lyPreset"><option>Neon</option><option>Dreamy</option><option>Handwritten</option><option>Retro</option><option>Minimal</option><option value="Custom" data-t="lyCustom">Custom</option></select></div>
+    <div class="row"><label data-t="lyFont">Lyrics font</label><select id="lyFont"></select></div>
+    <div class="row"><label data-t="lySize">Text size</label><input type="range" id="lySize" min="14" max="48"></div>
+    <div class="row"><label data-t="lyColor">Active line color</label><input type="color" id="lyColor"></div>
+    <div class="row"><label data-t="lyDim">Other lines color</label><input type="color" id="lyDim"></div>
+    <div class="row"><label data-t="lyOp">Other lines opacity</label><input type="range" id="lyOp" min="10" max="90"></div>
+    <div class="row"><label data-t="lySpace">Line spacing</label><input type="range" id="lySpace" min="120" max="260"></div>
+    <div class="row"><label data-t="lyAlign">Alignment</label><select id="lyAlign"><option value="left" data-t="aL">Left</option><option value="center" data-t="aC">Center</option><option value="right" data-t="aR">Right</option></select></div>
+    <div class="row"><label data-t="lyFx">Effect</label><select id="lyFx"><option value="fade" data-t="fxFade">Fade</option><option value="focus" data-t="fxFocus">Focus</option><option value="pop" data-t="fxPop">Pop</option><option value="karaoke" data-t="fxKaraoke">Karaoke fill</option></select></div>
+    <div class="row"><label data-t="lyGlow">Glow</label><input type="range" id="lyGlow" min="0" max="40"></div>
+    <div class="row"><label data-t="lyBlur">Blur other lines</label><input type="range" id="lyBlur" min="0" max="6"></div>
+    <div class="row"><label data-t="lyPanel">Panel</label><select id="lyPanel"><option value="glass" data-t="pGlass">Glass</option><option value="clear" data-t="pClear">Clear</option><option value="dark" data-t="pDark">Dark</option></select></div>
+    <div class="row"><label data-t="lyOff">Sync offset (sec)</label><input type="range" id="lyOff" min="-5" max="5" step="0.1"></div>
+  </div>
+  <h2 data-t="abTitle">Singer background</h2>
+  <div class="card glass">
+    <div class="row"><label data-t="abShow">Show</label><select id="abMode"><option value="off" data-t="off">Off</option><option value="player" data-t="abPlayer">Now Playing only</option><option value="app" data-t="abApp">Whole app</option></select></div>
+    <div class="row"><label data-t="abSrc">Picture</label><select id="abSrc"><option value="artist" data-t="abArtist">Singer photo</option><option value="cover" data-t="abCover">Album cover</option></select></div>
+    <div class="row"><label data-t="abBlur">Blur</label><input type="range" id="abBlur" min="0" max="40"></div>
+    <div class="row"><label data-t="abDim">Darkness</label><input type="range" id="abDim" min="0" max="90"></div>
+  </div>
   <div class="msg">Mga estasyon gikan sa Radio Browser (radio-browser.info).<br>Ang profile ug settings naa ra sa imong device.</div>
 </section>
 
@@ -408,8 +470,9 @@ input[type=text],input[type=search],select{border-radius:6px;background:rgba(150
 
 <div id="player" class="glass">
   <button id="grab" aria-label="Isira">✕</button>
+  <button id="lyrBtn" class="chip glass" data-t="lyrics">Lyrics</button>
   <div class="art" id="bigArt"></div>
-  <div id="bigName"></div><div id="bigSub"></div>
+  <div id="bigName"></div><div id="bigSub"></div><div id="npLine" hidden></div>
   <canvas id="wave"></canvas>
   <div class="ctrl"><button id="prev">⏮</button><button id="bigPlay">▶</button><button id="next">⏭</button></div>
   <button class="heart" id="bigHeart">♥</button>
@@ -418,6 +481,11 @@ input[type=text],input[type=search],select{border-radius:6px;background:rgba(150
     <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Seek">
     <div class="mtime"><span id="tCur">00:00</span><span id="tTot">00:00</span></div>
     <div class="mctl"><button id="mQueue" aria-label="Music list">☰</button><button id="mPrev" aria-label="Previous">⏮</button><button id="mPlay" aria-label="Play or pause">▶</button><button id="mNext" aria-label="Next">⏭</button><button class="heart" id="mHeart" aria-label="Favorite">♥</button></div>
+  </div>
+  <div id="lyr" class="glass">
+    <div id="lyrHead"><div id="lyrTitle"></div><div id="lyrTools"><button id="lyrM" aria-label="-0.5s">−</button><span id="lyrOffV"></span><button id="lyrP" aria-label="+0.5s">+</button></div></div>
+    <div id="lyrNote"></div>
+    <div id="lyrBody"></div>
   </div>
 </div>
 <input type="file" id="file" accept="image/*" hidden>
@@ -435,7 +503,7 @@ const WALLS=[
  'linear-gradient(160deg,#a1c4fd,#c2e9fb 50%,#fbc2eb)',
  '#0c0d10','#f4f4f5',
  'radial-gradient(ellipse at 75% 40%,#8a2be2,transparent 55%),radial-gradient(ellipse at 15% 90%,#3b0a9e,transparent 55%),radial-gradient(ellipse at 40% 0%,#4b1280,transparent 50%),#12021f'];
-const T={"plMine": ["Mine", "Akoa", "Akin", "マイリスト"], "plCountries": ["Countries", "Mga nasod", "Mga bansa", "国"], "plGenres": ["Genres", "Mga genre", "Mga genre", "ジャンル"], "stationsN": ["stations", "ka estasyon", "istasyon", "局"], "playAll": ["▶ Play all", "▶ I-play tanan", "▶ I-play lahat", "▶ すべて再生"],"mouse": ["Mouse & hover", "Mouse ug hover", "Mouse at hover", "マウスとホバー"], "curStyle": ["Cursor", "Cursor", "Cursor", "カーソル"], "cNote": ["Music note", "Nota sa musika", "Nota ng musika", "音符"], "cNotes": ["Double note", "Doble nga nota", "Dobleng nota", "連符"], "cPhones": ["Headphones", "Headphones", "Headphones", "ヘッドホン"], "cDisc": ["Vinyl record", "Plaka", "Plaka", "レコード"], "cNormal": ["Normal cursor", "Normal nga cursor", "Normal na cursor", "通常のカーソル"], "curColor": ["Neon color", "Color sa neon", "Kulay ng neon", "ネオンの色"], "curSize": ["Cursor size", "Gidak-on sa cursor", "Laki ng cursor", "カーソルの大きさ"], "curGlow": ["Glow", "Kasiga", "Liwanag", "光の強さ"], "curTrail": ["Floating notes", "Naglutaw nga nota", "Lumulutang na nota", "音符の軌跡"], "hoverFx": ["Hover effect", "Hover effect", "Hover effect", "ホバー効果"], "hGlow": ["Neon glow", "Neon glow", "Neon glow", "ネオン発光"], "hLift": ["Pop up", "Mo-umbaw", "Umangat", "浮き上がり"],"changeBg": ["Change background", "Ilisi ang background", "Palitan ang background", "背景を変更"], "listen": ["Listen live", "Paminaw og live", "Makinig nang live", "ライブで聴く"], "stations": ["Stations", "Mga estasyon", "Mga istasyon", "ラジオ局"], "homePage": ["Home page", "Home page", "Home page", "ホーム画面"], "headline": ["Headline", "Ulohan", "Pamagat", "見出し"], "highlight": ["Highlight word", "Highlight nga pulong", "Naka-highlight", "強調する言葉"], "tagline": ["Tagline", "Tagline", "Tagline", "キャッチコピー"], "darkness": ["Purple tint", "Purple nga tint", "Purple na tint", "紫の濃さ"], "neon": ["Neon lights", "Neon nga suga", "Neon na ilaw", "ネオン"], "h1d": ["Feel the", "Bati-a ang", "Damhin ang", "音を"], "h2d": ["Music", "Musika", "Musika", "感じよう"], "h3d": ["Live radio from around the world", "Live nga radyo gikan sa tibuok kalibutan", "Live na radyo mula sa buong mundo", "世界中のライブラジオ"],"waveTitle": ["Sound wave", "Sound wave", "Sound wave", "サウンドウェーブ"], "wSize": ["Size", "Gidak-on", "Laki", "大きさ"], "wCount": ["Amount", "Gidaghanon", "Dami", "本数"], "wThick": ["Thickness", "Gibag-on", "Kapal", "太さ"], "wPos": ["Position", "Posisyon", "Posisyon", "位置"], "wBlur": ["Blur", "Blur", "Blur", "ぼかし"], "wAlpha": ["Opacity", "Katin-aw", "Linaw", "不透明度"], "wColors": ["Colors", "Mga color", "Mga kulay", "色"], "reset": ["Reset", "I-reset", "I-reset", "リセット"], "fonts": ["Fonts", "Fonts", "Fonts", "フォント"], "fontStyle": ["Font style", "Estilo sa font", "Estilo ng font", "書体"], "textSize": ["Text size", "Gidak-on sa letra", "Laki ng letra", "文字の大きさ"], "textColor": ["Text color", "Color sa letra", "Kulay ng letra", "文字の色"],"ytAsk":["Search a song or paste a link","Pangitaa ang kanta o i-paste ang link","Maghanap ng kanta o i-paste ang link","曲を検索、またはリンクを貼り付け"],"ytGoBtn":["Search / Play","Pangita / Play","Hanapin / Play","検索・再生"],"ytKeyTitle":["Search setup (free YouTube API key)","Setup sa search (libre nga YouTube API key)","Setup ng search (libreng YouTube API key)","検索の設定(無料のYouTube APIキー)"],"ytSteps":["1. Open Google Cloud (link below) and sign in with your Google account.\n2. Create a project, then enable \"YouTube Data API v3\".\n3. Go to Credentials → Create credentials → API key.\n4. Restrict the key to YouTube Data API v3 and to your website address.\n5. Paste the key here. It is saved on this device only.","1. Ablihi ang Google Cloud (link sa ubos) ug i-sign in ang Google account.\n2. Paghimo ug project, unya i-enable ang \"YouTube Data API v3\".\n3. Adto sa Credentials → Create credentials → API key.\n4. I-restrict ang key sa YouTube Data API v3 ug sa address sa imong website.\n5. I-paste ang key diri. Naa ra ni ma-save sa imong device.","1. Buksan ang Google Cloud (link sa ibaba) at mag-sign in.\n2. Gumawa ng project at i-enable ang \"YouTube Data API v3\".\n3. Pumunta sa Credentials → Create credentials → API key.\n4. I-restrict ang key sa YouTube Data API v3 at sa address ng website mo.\n5. I-paste ang key dito. Sa device mo lang ito mase-save.","1. 下のリンクからGoogle Cloudを開いてログインします。\n2. プロジェクトを作成し「YouTube Data API v3」を有効にします。\n3. 認証情報 → 認証情報を作成 → APIキー。\n4. キーの使用先をYouTube Data API v3とあなたのサイトに制限します。\n5. ここにキーを貼り付けます。この端末にのみ保存されます。"],"ytNeedKey":["Add your free API key to search inside MuZic.","Ibutang ang libre nga API key aron maka-search sulod sa MuZic.","Ilagay ang libreng API key para makapag-search sa MuZic.","MuZic内で検索するには無料のAPIキーを入力してください。"],"ytErr":["Search failed. Check your API key, or today's free limit is used up.","Wala mo-search. Susiha ang API key, o nahurot na ang libre nga limit karong adlawa.","Hindi nakapag-search. Suriin ang API key, o ubos na ang libreng limit ngayong araw.","検索できません。APIキーを確認してください。本日の無料枠を使い切った可能性もあります。"],"clearHist":["Clear history","Papasa ang history","Burahin ang history","履歴を消去"],"youtube":["YouTube","YouTube","YouTube","YouTube"],"ytPaste":["Paste a YouTube link","I-paste ang YouTube link","I-paste ang YouTube link","YouTubeのリンクを貼り付け"],"play":["Play","Play","Play","再生"],"ytFind":["Search on YouTube","Pangita sa YouTube","Maghanap sa YouTube","YouTubeで検索"],"ytHint":["Copy a video, live or playlist link from YouTube and paste it above.","Kopyaha ang link sa video, live o playlist sa YouTube unya i-paste sa taas.","Kopyahin ang link ng video, live o playlist sa YouTube at i-paste sa itaas.","YouTubeの動画・ライブ・再生リストのリンクを上に貼り付けてください。"],"ytBad":["That is not a YouTube link.","Dili na YouTube link.","Hindi iyan YouTube link.","YouTubeのリンクではありません。"],"ytWeb":["YouTube only plays when this page is opened from a website link (https), not from a downloaded file.","Ang YouTube mo-play lang kung giablihan ni gikan sa website link (https), dili gikan sa na-download nga file.","Tumutugtog lang ang YouTube kapag binuksan ito mula sa website link (https), hindi mula sa na-download na file.","YouTubeはダウンロードしたファイルでは再生できません。ウェブサイトのリンク(https)から開いてください。"],"motion":["Moving background","Gumagalaw nga background","Gumagalaw na background","動く背景"],"liquid":["Liquid hover","Liquid hover","Liquid hover","リキッド効果"],"fxBoth":["Colors + sound waves","Colors + sound waves","Kulay + sound waves","カラー+音波"],"fxColors":["Moving colors","Gumagalaw nga colors","Gumagalaw na kulay","動くカラー"],"fxWaves":["Sound waves","Sound waves","Sound waves","音波"],"retry":["Try again","Sulayi pag-usab","Subukan ulit","再試行"],"home": ["Home", "Home", "Home", "ホーム"], "globe": ["Globe", "Globo", "Globo", "地球儀"], "search": ["Search", "Pangita", "Hanapin", "検索"], "favs": ["Favorites", "Paborito", "Paborito", "お気に入り"], "settings": ["Settings", "Settings", "Settings", "設定"], "radio": ["Radio", "Radyo", "Radyo", "ラジオ"], "world": ["World", "Kalibutan", "Mundo", "世界"], "morning": ["Good morning", "Maayong buntag", "Magandang umaga", "おはようございます"], "afternoon": ["Good afternoon", "Maayong hapon", "Magandang hapon", "こんにちは"], "evening": ["Good evening", "Maayong gabii", "Magandang gabi", "こんばんは"], "dragHint": ["Drag the globe and aim the circle at a green dot", "I-drag ang globo, itapad ang lingin sa lunhaw nga tuldok", "I-drag ang globo at itapat ang bilog sa berdeng tuldok", "地球儀を回して、円を緑の点に合わせてください"], "near": ["Near the circle", "Duol sa lingin", "Malapit sa bilog", "円の近く"], "noneHere": ["No stations here", "Walay estasyon diri", "Walang istasyon dito", "この付近に局はありません"], "moveGlobe": ["Move the globe.", "Ibalhin ang globo.", "Igalaw ang globo.", "地球儀を動かしてください。"], "loadingWorld": ["Loading stations around the world…", "Nag-load sa mga estasyon sa kalibutan…", "Nilo-load ang mga istasyon sa mundo…", "世界中の局を読み込み中…"], "globeFail": ["Could not load. Switch tabs and come back.", "Dili ma-load. Balik sa laing tab unya diri pag-usab.", "Hindi ma-load. Lumipat ng tab at bumalik.", "読み込めません。別のタブに移動してから戻ってください。"], "stationName": ["Station name", "Ngalan sa estasyon", "Pangalan ng istasyon", "局名"], "country": ["Country", "Nasod", "Bansa", "国"], "allCountries": ["All countries", "Tanang nasod", "Lahat ng bansa", "すべての国"], "results": ["Results", "Resulta", "Resulta", "結果"], "searchHint": ["Type a name or pick a country.", "Pag-type o pagpili ug nasod.", "Mag-type o pumili ng bansa.", "局名を入力するか、国を選んでください。"], "recent": ["Recently played", "Bag-ong gipaminaw", "Kamakailang pinakinggan", "最近再生した局"], "favHint": ["Tap ♥ to save a station.", "Pindota ang ♥ aron ma-save.", "Pindutin ang ♥ para i-save.", "♥を押すと保存できます。"], "nothing": ["Nothing yet.", "Wala pa.", "Wala pa.", "まだありません。"], "noResults": ["No stations found.", "Walay nakit-an.", "Walang nakita.", "局が見つかりません。"], "loading": ["Loading…", "Nag-load…", "Naglo-load…", "読み込み中…"], "offline": ["Cannot reach the server. Check your internet and try again.", "Dili maabot ang server. Susiha ang internet, unya sulayi pag-usab.", "Hindi maabot ang server. Suriin ang internet at subukan ulit.", "サーバーに接続できません。インターネットを確認してください。"], "connecting": ["Connecting…", "Nagkonek…", "Kumokonekta…", "接続中…"], "tapPlay": ["Press ▶", "Pindota ang ▶", "Pindutin ang ▶", "▶を押してください"], "failed": ["This station will not play. Try another (⏭).", "Dili mo-play kining estasyona. Sulayi ang lain (⏭).", "Ayaw tumugtog ng istasyong ito. Subukan ang iba (⏭).", "この局は再生できません。別の局をお試しください(⏭)。"], "live": ["● LIVE", "● LIVE", "● LIVE", "● ライブ"], "paused": ["Paused", "Gi-pause", "Naka-pause", "一時停止中"], "buffering": ["Buffering…", "Nag-buffer…", "Nagba-buffer…", "バッファ中…"], "profile": ["Profile", "Profile", "Profile", "プロフィール"], "yourName": ["Your name", "Imong ngalan", "Pangalan mo", "名前"], "bio": ["Bio", "Bio", "Bio", "自己紹介"], "user": ["User", "User", "User", "ユーザー"], "addUser": ["+ New user", "+ Bag-ong user", "+ Bagong user", "+ ユーザーを追加"], "delete": ["Delete", "Papasa", "Burahin", "削除"], "background": ["Background", "Background", "Background", "背景"], "ownPhoto": ["Use your own picture", "Gamit ug kaugalingong picture", "Gumamit ng sariling larawan", "自分の写真を使う"], "appearance": ["Appearance", "Hitsura", "Itsura", "外観"], "accent": ["Accent", "Accent", "Accent", "テーマ色"], "blur": ["Glass blur", "Glass blur", "Glass blur", "ぼかし"], "white": ["Glass tint", "Glass puti", "Puti ng glass", "ガラスの濃さ"], "light": ["Light mode", "Light mode", "Light mode", "ライトモード"], "audio": ["Audio", "Audio", "Audio", "オーディオ"], "waveform": ["Waveform", "Waveform", "Waveform", "波形"], "bars": ["Bars", "Bars", "Bars", "バー"], "line": ["Line", "Linya", "Linya", "ライン"], "dots": ["Dots", "Tuldok", "Tuldok", "ドット"], "volume": ["Volume", "Volume", "Volume", "音量"], "sleep": ["Sleep timer", "Sleep timer", "Sleep timer", "スリープタイマー"], "off": ["Off", "Off", "Off", "オフ"], "language": ["Language", "Pinulongan", "Wika", "言語"], "about": ["Stations from Radio Browser (radio-browser.info).\nProfiles and settings stay on your device.", "Mga estasyon gikan sa Radio Browser (radio-browser.info).\nAng profile ug settings naa ra sa imong device.", "Mga istasyon mula sa Radio Browser (radio-browser.info).\nNasa device mo lang ang profile at settings.", "局の情報は Radio Browser (radio-browser.info) から。\nプロフィールと設定はこの端末に保存されます。"], "storageFull": ["Storage is full. Use a smaller picture.", "Puno na ang storage. Gamit ug mas gamay nga picture.", "Puno na ang storage. Gumamit ng mas maliit na larawan.", "保存容量がいっぱいです。小さい画像を使ってください。"], "needUser": ["You need at least one user.", "Kinahanglan naay usa ka user.", "Kailangan ng kahit isang user.", "ユーザーは1人以上必要です。"], "confirmDel": ["Delete user", "Papason ang user", "Burahin ang user", "ユーザーを削除"], "popular": ["Popular", "Sikat", "Sikat", "人気"], "ph": ["Philippines", "Pinas", "Pilipinas", "フィリピン"]};
+const T={"lyrics": ["Lyrics", "Lyrics", "Lyrics", "歌詞"], "lyLooking": ["Looking for lyrics…", "Gipangita ang lyrics…", "Hinahanap ang lyrics…", "歌詞を検索中…"], "lyNone": ["No lyrics found for this song.", "Walay nakit-an nga lyrics niini nga kanta.", "Walang nakitang lyrics para sa kantang ito.", "この曲の歌詞は見つかりませんでした。"], "lyWait": ["Waiting for the song name…", "Gihulat ang ngalan sa kanta…", "Hinihintay ang pangalan ng kanta…", "曲名を待っています…"], "lyNoInfo": ["This station does not share its song title, so lyrics can't load.", "Wala magpadala ug ngalan sa kanta kining estasyona, mao dili ma-load ang lyrics.", "Hindi nagbibigay ng pamagat ng kanta ang istasyong ito kaya hindi ma-load ang lyrics.", "この局は曲名を配信していないため、歌詞を表示できません。"], "lyPlain": ["Not time-synced for this song", "Dili time-synced kini nga kanta", "Hindi naka-sync sa oras ang kantang ito", "この曲は再生位置と同期していません"], "lyRadio": ["Live radio can't follow along, so lyrics are shown as text.", "Dili masunod sa live radio ang lyrics, mao gipakita ra isip text.", "Hindi masusundan ng live radio ang lyrics kaya text lang ang ipinapakita.", "ライブラジオでは同期できないため、テキストで表示します。"], "lyInst": ["Instrumental", "Instrumental", "Instrumental", "インストゥルメンタル"], "lyShow": ["Show lyrics", "Ipakita ang lyrics", "Ipakita ang lyrics", "歌詞を表示"], "lyPreset": ["Style", "Estilo", "Estilo", "スタイル"], "lyCustom": ["Custom", "Custom", "Custom", "カスタム"], "lyFont": ["Lyrics font", "Font sa lyrics", "Font ng lyrics", "歌詞の書体"], "fInherit": ["Same as app", "Parehas sa app", "Kapareho ng app", "アプリと同じ"], "lySize": ["Text size", "Gidak-on sa letra", "Laki ng letra", "文字サイズ"], "lyColor": ["Active line color", "Color sa karon nga linya", "Kulay ng kasalukuyang linya", "現在の行の色"], "lyDim": ["Other lines color", "Color sa ubang linya", "Kulay ng ibang linya", "他の行の色"], "lyOp": ["Other lines opacity", "Katin-aw sa ubang linya", "Linaw ng ibang linya", "他の行の濃さ"], "lySpace": ["Line spacing", "Gilay-on sa linya", "Layo ng linya", "行間"], "lyAlign": ["Alignment", "Pag-align", "Pag-align", "配置"], "aL": ["Left", "Wala", "Kaliwa", "左"], "aC": ["Center", "Tunga", "Gitna", "中央"], "aR": ["Right", "Tuo", "Kanan", "右"], "lyFx": ["Effect", "Effect", "Effect", "エフェクト"], "fxFade": ["Fade", "Fade", "Fade", "フェード"], "fxFocus": ["Focus", "Focus", "Focus", "フォーカス"], "fxPop": ["Pop", "Pop", "Pop", "ポップ"], "fxKaraoke": ["Karaoke fill", "Karaoke fill", "Karaoke fill", "カラオケ"], "lyGlow": ["Glow", "Kasiga", "Liwanag", "発光"], "lyBlur": ["Blur other lines", "Blur sa ubang linya", "Blur ng ibang linya", "他の行をぼかす"], "lyPanel": ["Panel", "Panel", "Panel", "パネル"], "pGlass": ["Glass", "Glass", "Glass", "ガラス"], "pClear": ["Clear", "Walay panel", "Walang panel", "透明"], "pDark": ["Dark", "Ngitngit", "Madilim", "ダーク"], "lyOff": ["Sync offset (sec)", "Sync offset (segundo)", "Sync offset (segundo)", "同期ずれ補正(秒)"], "abTitle": ["Singer background", "Background sa singer", "Background ng singer", "歌手の背景"], "abShow": ["Show", "Ipakita", "Ipakita", "表示"], "abPlayer": ["Now Playing only", "Sa Now Playing ra", "Sa Now Playing lang", "再生画面のみ"], "abApp": ["Whole app", "Tibuok app", "Buong app", "アプリ全体"], "abSrc": ["Picture", "Picture", "Larawan", "画像"], "abArtist": ["Singer photo", "Litrato sa singer", "Larawan ng singer", "歌手の写真"], "abCover": ["Album cover", "Cover sa album", "Cover ng album", "アルバムカバー"], "abBlur": ["Blur", "Blur", "Blur", "ぼかし"], "abDim": ["Darkness", "Kangitngit", "Dilim", "暗さ"],"plMine": ["Mine", "Akoa", "Akin", "マイリスト"], "plCountries": ["Countries", "Mga nasod", "Mga bansa", "国"], "plGenres": ["Genres", "Mga genre", "Mga genre", "ジャンル"], "stationsN": ["stations", "ka estasyon", "istasyon", "局"], "playAll": ["▶ Play all", "▶ I-play tanan", "▶ I-play lahat", "▶ すべて再生"],"mouse": ["Mouse & hover", "Mouse ug hover", "Mouse at hover", "マウスとホバー"], "curStyle": ["Cursor", "Cursor", "Cursor", "カーソル"], "cNote": ["Music note", "Nota sa musika", "Nota ng musika", "音符"], "cNotes": ["Double note", "Doble nga nota", "Dobleng nota", "連符"], "cPhones": ["Headphones", "Headphones", "Headphones", "ヘッドホン"], "cDisc": ["Vinyl record", "Plaka", "Plaka", "レコード"], "cNormal": ["Normal cursor", "Normal nga cursor", "Normal na cursor", "通常のカーソル"], "curColor": ["Neon color", "Color sa neon", "Kulay ng neon", "ネオンの色"], "curSize": ["Cursor size", "Gidak-on sa cursor", "Laki ng cursor", "カーソルの大きさ"], "curGlow": ["Glow", "Kasiga", "Liwanag", "光の強さ"], "curTrail": ["Floating notes", "Naglutaw nga nota", "Lumulutang na nota", "音符の軌跡"], "hoverFx": ["Hover effect", "Hover effect", "Hover effect", "ホバー効果"], "hGlow": ["Neon glow", "Neon glow", "Neon glow", "ネオン発光"], "hLift": ["Pop up", "Mo-umbaw", "Umangat", "浮き上がり"],"changeBg": ["Change background", "Ilisi ang background", "Palitan ang background", "背景を変更"], "listen": ["Listen live", "Paminaw og live", "Makinig nang live", "ライブで聴く"], "stations": ["Stations", "Mga estasyon", "Mga istasyon", "ラジオ局"], "homePage": ["Home page", "Home page", "Home page", "ホーム画面"], "headline": ["Headline", "Ulohan", "Pamagat", "見出し"], "highlight": ["Highlight word", "Highlight nga pulong", "Naka-highlight", "強調する言葉"], "tagline": ["Tagline", "Tagline", "Tagline", "キャッチコピー"], "darkness": ["Purple tint", "Purple nga tint", "Purple na tint", "紫の濃さ"], "neon": ["Neon lights", "Neon nga suga", "Neon na ilaw", "ネオン"], "h1d": ["Feel the", "Bati-a ang", "Damhin ang", "音を"], "h2d": ["Music", "Musika", "Musika", "感じよう"], "h3d": ["Live radio from around the world", "Live nga radyo gikan sa tibuok kalibutan", "Live na radyo mula sa buong mundo", "世界中のライブラジオ"],"waveTitle": ["Sound wave", "Sound wave", "Sound wave", "サウンドウェーブ"], "wSize": ["Size", "Gidak-on", "Laki", "大きさ"], "wCount": ["Amount", "Gidaghanon", "Dami", "本数"], "wThick": ["Thickness", "Gibag-on", "Kapal", "太さ"], "wPos": ["Position", "Posisyon", "Posisyon", "位置"], "wBlur": ["Blur", "Blur", "Blur", "ぼかし"], "wAlpha": ["Opacity", "Katin-aw", "Linaw", "不透明度"], "wColors": ["Colors", "Mga color", "Mga kulay", "色"], "reset": ["Reset", "I-reset", "I-reset", "リセット"], "fonts": ["Fonts", "Fonts", "Fonts", "フォント"], "fontStyle": ["Font style", "Estilo sa font", "Estilo ng font", "書体"], "textSize": ["Text size", "Gidak-on sa letra", "Laki ng letra", "文字の大きさ"], "textColor": ["Text color", "Color sa letra", "Kulay ng letra", "文字の色"],"ytAsk":["Search a song or paste a link","Pangitaa ang kanta o i-paste ang link","Maghanap ng kanta o i-paste ang link","曲を検索、またはリンクを貼り付け"],"ytGoBtn":["Search / Play","Pangita / Play","Hanapin / Play","検索・再生"],"ytKeyTitle":["Search setup (free YouTube API key)","Setup sa search (libre nga YouTube API key)","Setup ng search (libreng YouTube API key)","検索の設定(無料のYouTube APIキー)"],"ytSteps":["1. Open Google Cloud (link below) and sign in with your Google account.\n2. Create a project, then enable \"YouTube Data API v3\".\n3. Go to Credentials → Create credentials → API key.\n4. Restrict the key to YouTube Data API v3 and to your website address.\n5. Paste the key here. It is saved on this device only.","1. Ablihi ang Google Cloud (link sa ubos) ug i-sign in ang Google account.\n2. Paghimo ug project, unya i-enable ang \"YouTube Data API v3\".\n3. Adto sa Credentials → Create credentials → API key.\n4. I-restrict ang key sa YouTube Data API v3 ug sa address sa imong website.\n5. I-paste ang key diri. Naa ra ni ma-save sa imong device.","1. Buksan ang Google Cloud (link sa ibaba) at mag-sign in.\n2. Gumawa ng project at i-enable ang \"YouTube Data API v3\".\n3. Pumunta sa Credentials → Create credentials → API key.\n4. I-restrict ang key sa YouTube Data API v3 at sa address ng website mo.\n5. I-paste ang key dito. Sa device mo lang ito mase-save.","1. 下のリンクからGoogle Cloudを開いてログインします。\n2. プロジェクトを作成し「YouTube Data API v3」を有効にします。\n3. 認証情報 → 認証情報を作成 → APIキー。\n4. キーの使用先をYouTube Data API v3とあなたのサイトに制限します。\n5. ここにキーを貼り付けます。この端末にのみ保存されます。"],"ytNeedKey":["Add your free API key to search inside MuZic.","Ibutang ang libre nga API key aron maka-search sulod sa MuZic.","Ilagay ang libreng API key para makapag-search sa MuZic.","MuZic内で検索するには無料のAPIキーを入力してください。"],"ytErr":["Search failed. Check your API key, or today's free limit is used up.","Wala mo-search. Susiha ang API key, o nahurot na ang libre nga limit karong adlawa.","Hindi nakapag-search. Suriin ang API key, o ubos na ang libreng limit ngayong araw.","検索できません。APIキーを確認してください。本日の無料枠を使い切った可能性もあります。"],"clearHist":["Clear history","Papasa ang history","Burahin ang history","履歴を消去"],"youtube":["YouTube","YouTube","YouTube","YouTube"],"ytPaste":["Paste a YouTube link","I-paste ang YouTube link","I-paste ang YouTube link","YouTubeのリンクを貼り付け"],"play":["Play","Play","Play","再生"],"ytFind":["Search on YouTube","Pangita sa YouTube","Maghanap sa YouTube","YouTubeで検索"],"ytHint":["Copy a video, live or playlist link from YouTube and paste it above.","Kopyaha ang link sa video, live o playlist sa YouTube unya i-paste sa taas.","Kopyahin ang link ng video, live o playlist sa YouTube at i-paste sa itaas.","YouTubeの動画・ライブ・再生リストのリンクを上に貼り付けてください。"],"ytBad":["That is not a YouTube link.","Dili na YouTube link.","Hindi iyan YouTube link.","YouTubeのリンクではありません。"],"ytWeb":["YouTube only plays when this page is opened from a website link (https), not from a downloaded file.","Ang YouTube mo-play lang kung giablihan ni gikan sa website link (https), dili gikan sa na-download nga file.","Tumutugtog lang ang YouTube kapag binuksan ito mula sa website link (https), hindi mula sa na-download na file.","YouTubeはダウンロードしたファイルでは再生できません。ウェブサイトのリンク(https)から開いてください。"],"motion":["Moving background","Gumagalaw nga background","Gumagalaw na background","動く背景"],"liquid":["Liquid hover","Liquid hover","Liquid hover","リキッド効果"],"fxBoth":["Colors + sound waves","Colors + sound waves","Kulay + sound waves","カラー+音波"],"fxColors":["Moving colors","Gumagalaw nga colors","Gumagalaw na kulay","動くカラー"],"fxWaves":["Sound waves","Sound waves","Sound waves","音波"],"retry":["Try again","Sulayi pag-usab","Subukan ulit","再試行"],"home": ["Home", "Home", "Home", "ホーム"], "globe": ["Globe", "Globo", "Globo", "地球儀"], "search": ["Search", "Pangita", "Hanapin", "検索"], "favs": ["Favorites", "Paborito", "Paborito", "お気に入り"], "settings": ["Settings", "Settings", "Settings", "設定"], "radio": ["Radio", "Radyo", "Radyo", "ラジオ"], "world": ["World", "Kalibutan", "Mundo", "世界"], "morning": ["Good morning", "Maayong buntag", "Magandang umaga", "おはようございます"], "afternoon": ["Good afternoon", "Maayong hapon", "Magandang hapon", "こんにちは"], "evening": ["Good evening", "Maayong gabii", "Magandang gabi", "こんばんは"], "dragHint": ["Drag the globe and aim the circle at a green dot", "I-drag ang globo, itapad ang lingin sa lunhaw nga tuldok", "I-drag ang globo at itapat ang bilog sa berdeng tuldok", "地球儀を回して、円を緑の点に合わせてください"], "near": ["Near the circle", "Duol sa lingin", "Malapit sa bilog", "円の近く"], "noneHere": ["No stations here", "Walay estasyon diri", "Walang istasyon dito", "この付近に局はありません"], "moveGlobe": ["Move the globe.", "Ibalhin ang globo.", "Igalaw ang globo.", "地球儀を動かしてください。"], "loadingWorld": ["Loading stations around the world…", "Nag-load sa mga estasyon sa kalibutan…", "Nilo-load ang mga istasyon sa mundo…", "世界中の局を読み込み中…"], "globeFail": ["Could not load. Switch tabs and come back.", "Dili ma-load. Balik sa laing tab unya diri pag-usab.", "Hindi ma-load. Lumipat ng tab at bumalik.", "読み込めません。別のタブに移動してから戻ってください。"], "stationName": ["Station name", "Ngalan sa estasyon", "Pangalan ng istasyon", "局名"], "country": ["Country", "Nasod", "Bansa", "国"], "allCountries": ["All countries", "Tanang nasod", "Lahat ng bansa", "すべての国"], "results": ["Results", "Resulta", "Resulta", "結果"], "searchHint": ["Type a name or pick a country.", "Pag-type o pagpili ug nasod.", "Mag-type o pumili ng bansa.", "局名を入力するか、国を選んでください。"], "recent": ["Recently played", "Bag-ong gipaminaw", "Kamakailang pinakinggan", "最近再生した局"], "favHint": ["Tap ♥ to save a station.", "Pindota ang ♥ aron ma-save.", "Pindutin ang ♥ para i-save.", "♥を押すと保存できます。"], "nothing": ["Nothing yet.", "Wala pa.", "Wala pa.", "まだありません。"], "noResults": ["No stations found.", "Walay nakit-an.", "Walang nakita.", "局が見つかりません。"], "loading": ["Loading…", "Nag-load…", "Naglo-load…", "読み込み中…"], "offline": ["Cannot reach the server. Check your internet and try again.", "Dili maabot ang server. Susiha ang internet, unya sulayi pag-usab.", "Hindi maabot ang server. Suriin ang internet at subukan ulit.", "サーバーに接続できません。インターネットを確認してください。"], "connecting": ["Connecting…", "Nagkonek…", "Kumokonekta…", "接続中…"], "tapPlay": ["Press ▶", "Pindota ang ▶", "Pindutin ang ▶", "▶を押してください"], "failed": ["This station will not play. Try another (⏭).", "Dili mo-play kining estasyona. Sulayi ang lain (⏭).", "Ayaw tumugtog ng istasyong ito. Subukan ang iba (⏭).", "この局は再生できません。別の局をお試しください(⏭)。"], "live": ["● LIVE", "● LIVE", "● LIVE", "● ライブ"], "paused": ["Paused", "Gi-pause", "Naka-pause", "一時停止中"], "buffering": ["Buffering…", "Nag-buffer…", "Nagba-buffer…", "バッファ中…"], "profile": ["Profile", "Profile", "Profile", "プロフィール"], "yourName": ["Your name", "Imong ngalan", "Pangalan mo", "名前"], "bio": ["Bio", "Bio", "Bio", "自己紹介"], "user": ["User", "User", "User", "ユーザー"], "addUser": ["+ New user", "+ Bag-ong user", "+ Bagong user", "+ ユーザーを追加"], "delete": ["Delete", "Papasa", "Burahin", "削除"], "background": ["Background", "Background", "Background", "背景"], "ownPhoto": ["Use your own picture", "Gamit ug kaugalingong picture", "Gumamit ng sariling larawan", "自分の写真を使う"], "appearance": ["Appearance", "Hitsura", "Itsura", "外観"], "accent": ["Accent", "Accent", "Accent", "テーマ色"], "blur": ["Glass blur", "Glass blur", "Glass blur", "ぼかし"], "white": ["Glass tint", "Glass puti", "Puti ng glass", "ガラスの濃さ"], "light": ["Light mode", "Light mode", "Light mode", "ライトモード"], "audio": ["Audio", "Audio", "Audio", "オーディオ"], "waveform": ["Waveform", "Waveform", "Waveform", "波形"], "bars": ["Bars", "Bars", "Bars", "バー"], "line": ["Line", "Linya", "Linya", "ライン"], "dots": ["Dots", "Tuldok", "Tuldok", "ドット"], "volume": ["Volume", "Volume", "Volume", "音量"], "sleep": ["Sleep timer", "Sleep timer", "Sleep timer", "スリープタイマー"], "off": ["Off", "Off", "Off", "オフ"], "language": ["Language", "Pinulongan", "Wika", "言語"], "about": ["Stations from Radio Browser (radio-browser.info).\nProfiles and settings stay on your device.", "Mga estasyon gikan sa Radio Browser (radio-browser.info).\nAng profile ug settings naa ra sa imong device.", "Mga istasyon mula sa Radio Browser (radio-browser.info).\nNasa device mo lang ang profile at settings.", "局の情報は Radio Browser (radio-browser.info) から。\nプロフィールと設定はこの端末に保存されます。"], "storageFull": ["Storage is full. Use a smaller picture.", "Puno na ang storage. Gamit ug mas gamay nga picture.", "Puno na ang storage. Gumamit ng mas maliit na larawan.", "保存容量がいっぱいです。小さい画像を使ってください。"], "needUser": ["You need at least one user.", "Kinahanglan naay usa ka user.", "Kailangan ng kahit isang user.", "ユーザーは1人以上必要です。"], "confirmDel": ["Delete user", "Papason ang user", "Burahin ang user", "ユーザーを削除"], "popular": ["Popular", "Sikat", "Sikat", "人気"], "ph": ["Philippines", "Pinas", "Pilipinas", "フィリピン"]};
 Object.assign(T,{"music":["Music","Musika","Musika","音楽"],"songName":["Song or artist","Kanta o artist","Kanta o artist","曲名またはアーティスト"],"musicHint":["Pick a source, then search a song or artist. iTunes plays 30-second previews. For YouTube, type and press Enter.","Pagpili ug source, unya pangita ug kanta o artist. Ang iTunes 30 segundos nga preview ra. Sa YouTube, i-type ug pindota ang Enter.","Pumili ng source, saka maghanap ng kanta o artist. 30 segundo na preview lang ang iTunes. Sa YouTube, i-type at pindutin ang Enter.","ソースを選んで曲やアーティストを検索。iTunesは30秒のプレビューです。YouTubeは入力してEnterを押してください。"],"jamTitle":["Jamendo setup (free client ID)","Setup sa Jamendo (libre nga client ID)","Setup ng Jamendo (libreng client ID)","Jamendoの設定(無料のクライアントID)"],"jamSteps":["1. Sign up at devportal.jamendo.com.\n2. Create an app to get a client ID.\n3. Paste it here. It is saved on this device only.","1. Mag-sign up sa devportal.jamendo.com.\n2. Paghimo ug app aron makakuha ug client ID.\n3. I-paste diri. Naa ra ni ma-save sa imong device.","1. Mag-sign up sa devportal.jamendo.com.\n2. Gumawa ng app para makakuha ng client ID.\n3. I-paste dito. Sa device mo lang ito mase-save.","1. devportal.jamendo.com に登録します。\n2. アプリを作成してクライアントIDを取得します。\n3. ここに貼り付けます。この端末にのみ保存されます。"],"jamNeed":["Add your free Jamendo client ID to search.","Ibutang ang libre nga Jamendo client ID aron maka-search.","Ilagay ang libreng Jamendo client ID para makapag-search.","検索するには無料のJamendoクライアントIDを入力してください。"]});
 T.scHint=["Paste a SoundCloud track or playlist link, then press Enter.","I-paste ang link sa SoundCloud nga kanta o playlist, unya pindota ang Enter.","I-paste ang link ng SoundCloud na kanta o playlist, saka pindutin ang Enter.","SoundCloudの曲またはプレイリストのリンクを貼り付けてEnterを押してください。"];
 T.tracks=["Tracks in playlist","Mga kanta sa playlist","Mga kanta sa playlist","プレイリストの曲"];
@@ -447,7 +515,8 @@ const t=k=>T[k][Math.max(0,LANGS.indexOf(me.lang))];
 const tx=(e,k,extra='')=>{e.dataset.t=k;e.dataset.x=extra;e.textContent=t(k)+extra;return e};
 const msg=(box,k)=>{box.textContent='';box.append(tx(el('div','msg'),k))};
 const WAVE={wSize:24,wCount:110,wThick:35,wPos:84,wBlur:0,wAlpha:45,wC1:'#d05cff',wC2:'#7b5cff',wC3:'#d05cff'};
-const THEME={curStyle:'note',curColor:'#e05cff',curSize:34,curGlow:12,curTrail:true,hoverFx:'glow',wall:8,custom:'',accent:'#a63cf0',blur:18,alpha:6,light:false,bgfx:'waves',liquid:false,font:'Poppins',fscale:100,fcolor:'',shadeA:35,neonOn:true,...WAVE};
+const LYR={lyrOn:true,lyPreset:'Neon',lyFont:'Poppins',lySize:26,lyColor:'#ffffff',lyDim:'#d9b3ff',lyOp:38,lyAlign:'left',lyFx:'fade',lyGlow:18,lyBlur:0,lySpace:170,lyPanel:'glass',lyOff:0,abMode:'player',abSrc:'artist',abBlur:10,abDim:45};
+const THEME={curStyle:'note',curColor:'#e05cff',curSize:34,curGlow:12,curTrail:true,hoverFx:'glow',wall:8,custom:'',accent:'#a63cf0',blur:18,alpha:6,light:false,bgfx:'waves',liquid:false,font:'Poppins',fscale:100,fcolor:'',shadeA:35,neonOn:true,...WAVE,...LYR};
 const defaults=n=>({...WAVE,font:'System',fscale:100,fcolor:'',yt:[],bgfx:'both',liquid:true,lang:'en',name:n,bio:'',photo:'',wall:0,custom:'',accent:'#0a84ff',blur:24,alpha:14,light:false,waveStyle:'bars',vol:90,favs:[],recent:[],hero1:'',hero2:'',hero3:'',...THEME});
 
 /* ---------- storage: matag user naa'y kaugalingong settings ---------- */
@@ -531,6 +600,7 @@ function play(s,list){
   setArt($('#miniArt'),s);setArt($('#bigArt'),s);$('#bigHeart').classList.toggle('on',isFav(s));$('#mHeart').classList.toggle('on',isFav(s));
   me.recent=[s,...me.recent.filter(r=>r.id!==s.id)].slice(0,12);save();renderFavs();
   if(!s.src)api('/json/url/'+encodeURIComponent(s.id)).catch(()=>{});
+  stopSong();clearNow(s.src?'lyLooking':'lyWait');if(!s.src)startSong(s);else if(!s.sc)setNow(s.name,s.state,'music');
   if('mediaSession'in navigator){
     navigator.mediaSession.metadata=new MediaMetadata({title:s.name,artist:(s.src?s.state:s.country)||'',artwork:s.icon?[{src:s.icon}]:[]});
     navigator.mediaSession.setActionHandler('previoustrack',()=>step(-1));
@@ -619,9 +689,11 @@ function scInfo(x){
   $('#bigName').textContent=cur.name;$('#bigSub').textContent=sub(cur);
   setArt($('#miniArt'),cur);setArt($('#bigArt'),cur);
   if('mediaSession'in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:cur.name,artist:cur.state||'',artwork:cur.icon?[{src:cur.icon}]:[]});
+  setNow(x.title||cur.name,'','music',(x.duration||0)/1000,(x.user&&x.user.username)||'');
   save();renderFavs();
 }
 function scTick(e){
+  scPos=(e.currentPosition||0)/1000;scAt=performance.now();
   const f=e.relativePosition||0;
   $('#seek').value=f*1000;$('#seek').style.setProperty('--p',f*100+'%');$('#mini').style.setProperty('--pn',f);
   $('#tCur').textContent=fmt((e.currentPosition||0)/1000);$('#tTot').textContent=fmt(scDur/1000);
@@ -644,6 +716,221 @@ function scPlay(s){
     scw.bind(E.PLAY_PROGRESS,e=>{if(cur&&cur.sc)scTick(e)});
     scw.bind(E.ERROR,()=>{if(cur&&cur.sc)fail()});
   }else scw.load(s.url,{auto_play:true,callback:ready});
+}
+
+/* ---------- song detection (radio), lyrics, singer background ---------- */
+let scPos=0,scAt=0,nowInfo=null,lastAb='';
+const lyr={lines:[],synced:false,idx:-1,tok:0};
+const lyrBody=$('#lyrBody'),lyrBox=$('#lyr');
+const LYFONTS=['Inherit','Poppins','Inter','Montserrat','Quicksand','Playfair Display','Cormorant Garamond','Caveat','Pacifico','Bebas Neue','Orbitron','Courier Prime','Serif','Mono'];
+const GF=new Set(LYFONTS.filter(n=>!['Inherit','Serif','Mono'].includes(n)));
+const LYPRE={
+ Neon:{lyFont:'Poppins',lySize:26,lyColor:'#ffffff',lyDim:'#d9b3ff',lyOp:38,lyAlign:'left',lyFx:'fade',lyGlow:18,lyBlur:0,lySpace:170},
+ Dreamy:{lyFont:'Playfair Display',lySize:30,lyColor:'#fff3e6',lyDim:'#ffc9ec',lyOp:34,lyAlign:'center',lyFx:'focus',lyGlow:10,lyBlur:2,lySpace:180},
+ Handwritten:{lyFont:'Caveat',lySize:36,lyColor:'#ffffff',lyDim:'#ffd6f5',lyOp:42,lyAlign:'center',lyFx:'pop',lyGlow:8,lyBlur:0,lySpace:150},
+ Retro:{lyFont:'Courier Prime',lySize:22,lyColor:'#7dffb0',lyDim:'#4fbf86',lyOp:35,lyAlign:'left',lyFx:'karaoke',lyGlow:12,lyBlur:0,lySpace:170},
+ Minimal:{lyFont:'Inter',lySize:24,lyColor:'#ffffff',lyDim:'#ffffff',lyOp:32,lyAlign:'left',lyFx:'fade',lyGlow:0,lyBlur:0,lySpace:165}};
+const LYKEYS=['lyPreset','lyFont','lySize','lyColor','lyDim','lyOp','lyAlign','lyFx','lyGlow','lyBlur','lySpace','lyPanel','lyOff','abMode','abSrc','abBlur','abDim'];
+LYFONTS.forEach(n=>{const o=el('option');o.value=n;n==='Inherit'?tx(o,'fInherit'):(o.textContent=n);$('#lyFont').append(o)});
+function loadFont(n){
+  if(!GF.has(n))return;const id='gf-'+n.replace(/ /g,'-');if(document.getElementById(id))return;
+  const l=el('link');l.id=id;l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+n.replace(/ /g,'+')+'&display=swap';document.head.append(l);
+}
+const famCss=n=>n==='Inherit'?'inherit':n==='Serif'?'Georgia,serif':n==='Mono'?'ui-monospace,Menlo,Consolas,monospace':`"${n}",sans-serif`;
+function fillLyr(){for(const k of LYKEYS)$('#'+k).value=me[k];$('#lyrOn').checked=me.lyrOn!==false;showOff()}
+function showOff(){const o=+me.lyOff||0;$('#lyrOffV').textContent=o?(o>0?'+':'')+o.toFixed(1)+'s':''}
+function applyLyr(){
+  const b=lyrBox.style;
+  b.setProperty('--lf',famCss(me.lyFont));loadFont(me.lyFont);
+  b.setProperty('--ls',me.lySize+'px');b.setProperty('--lc',me.lyColor);b.setProperty('--ld',me.lyDim);b.setProperty('--lo',me.lyOp/100);
+  b.setProperty('--lg',me.lyGlow+'px');b.setProperty('--lbl',me.lyBlur+'px');b.setProperty('--lsp',me.lySpace/100);b.setProperty('--lal',me.lyAlign);
+  b.setProperty('--lorg',me.lyAlign==='center'?'center':'center '+me.lyAlign);
+  lyrBox.dataset.fx=me.lyFx;lyrBox.classList.toggle('p-clear',me.lyPanel==='clear');lyrBox.classList.toggle('p-dark',me.lyPanel==='dark');
+  $('#player').classList.toggle('withLyr',me.lyrOn!==false);$('#lyrBtn').classList.toggle('on',me.lyrOn!==false);
+  app.classList.toggle('ab-player',me.abMode==='player');app.classList.toggle('ab-app',me.abMode==='app');
+  app.style.setProperty('--abBlur',me.abBlur+'px');app.style.setProperty('--abDim',me.abDim/100);
+  const key=me.abMode+'|'+me.abSrc;
+  if(key!==lastAb){lastAb=key;if(me.abMode==='off')setBg(null);else if(nowInfo)bgFor(nowInfo)}
+  fitLyr();
+}
+function fitLyr(){if(lyrBody.clientHeight)lyrBody.style.paddingBlock=Math.max(40,lyrBody.clientHeight/2-30)+'px'}
+new ResizeObserver(fitLyr).observe(lyrBody);
+new MutationObserver(()=>{const o=$('#player').classList.contains('open');app.classList.toggle('pOpen',o);if(o){fitLyr();lyr.idx=-2}}).observe($('#player'),{attributes:true,attributeFilter:['class']});
+for(const k of LYKEYS)$('#'+k).addEventListener('input',e=>{
+  me[k]=e.target.type==='range'?+e.target.value:e.target.value;
+  if(k==='lyPreset'){if(LYPRE[me[k]]){Object.assign(me,LYPRE[me[k]]);fillLyr()}}
+  else if(k.startsWith('ly')&&k!=='lyOff'&&k!=='lyPanel'&&me.lyPreset!=='Custom'){me.lyPreset='Custom';$('#lyPreset').value='Custom'}
+  if(k==='lyOff')showOff();
+  save();apply();
+});
+$('#lyrOn').onchange=e=>{me.lyrOn=e.target.checked;save();apply()};
+$('#lyrBtn').onclick=()=>{me.lyrOn=me.lyrOn===false;$('#lyrOn').checked=me.lyrOn;save();apply()};
+const bump=d=>{me.lyOff=Math.round(((+me.lyOff||0)+d)*10)/10;$('#lyOff').value=me.lyOff;showOff();save()};
+$('#lyrM').onclick=()=>bump(-.5);$('#lyrP').onclick=()=>bump(.5);
+
+/* --- network helpers --- */
+async function getJson(url){
+  const c=new AbortController(),timer=setTimeout(()=>c.abort(),7000);
+  try{let r=await fetch(url,{signal:c.signal,cache:'no-store'});
+    if(r.status===503){await new Promise(x=>setTimeout(x,1000));r=await fetch(url,{signal:c.signal,cache:'no-store'})}
+    return r.ok?await r.json():null}
+  catch(e){return null}finally{clearTimeout(timer)}
+}
+
+/* --- lyrics (LRCLIB) --- */
+const cleanName=x=>String(x||'').replace(/[\(\[][^\)\]]*(official|lyric|audio|video|visuali[sz]er|live|remaster|mv|hd|cover|version|feat|ft\.)[^\)\]]*[\)\]]/ig,' ')
+  .replace(/\b(official|lyrics?|audio|video|visuali[sz]er|mv|hd|live)\b/ig,' ').replace(/\s*[-–—|]\s*topic$/i,'').replace(/[?!"“”]/g,'').replace(/\s+/g,' ').trim();
+function parseLrc(txt){
+  const out=[];
+  for(const raw of String(txt).split(/\r?\n/)){
+    const re=/\[(\d+):(\d+(?:\.\d+)?)\]/g;let m,times=[],last=0;
+    while((m=re.exec(raw))){times.push(+m[1]*60+ +m[2]);last=re.lastIndex}
+    if(!times.length)continue;
+    const text=raw.slice(last).replace(/<\d+:\d+(?:\.\d+)?>/g,'').trim();
+    times.forEach(t=>out.push({t,text}));
+  }
+  return out.sort((a,b)=>a.t-b.t);
+}
+async function findLyrics(info){
+  const A=cleanName(info.artist),Tt=cleanName(info.title),dur=info.dur||0,base='https://lrclib.net/api/';
+  const pick=r=>{
+    const ok=(Array.isArray(r)?r:[r]).filter(x=>x&&(x.syncedLyrics||x.plainLyrics||x.instrumental));
+    const score=x=>(x.syncedLyrics?2:0)+(dur&&x.duration&&Math.abs(x.duration-dur)<=3?1:0);
+    return ok.sort((a,b)=>score(b)-score(a))[0]||null;
+  };
+  const qs=o=>new URLSearchParams(o).toString(),tries=[];
+  if(A&&Tt){tries.push(base+'get?'+qs({track_name:Tt,artist_name:A,...(dur?{duration:Math.round(dur)}:{})}));tries.push(base+'search?'+qs({track_name:Tt,artist_name:A}))}
+  tries.push(base+'search?'+qs({q:[A,Tt].filter(Boolean).join(' ')}));
+  if(A)tries.push(base+'search?'+qs({q:Tt}));
+  for(const u of tries){const r=pick(await getJson(u));if(r)return r}
+  return null;
+}
+function lyrMsg(k,extra){lyr.lines=[];lyr.synced=false;lyr.idx=-1;lyrBody.textContent='';lyrBox.classList.remove('plain');$('#lyrNote').textContent='';lyrBody.append(tx(el('p','lmsg'),k,extra||''))}
+function renderLyr(lines,synced,kind){
+  lyr.lines=lines;lyr.synced=synced;lyr.idx=-1;lyrBody.textContent='';lyrBox.classList.toggle('plain',!synced);
+  lines.forEach((l,i)=>{const p=el('p','ll'+(l.text?'':' gap'),l.text||'♪');p.dataset.i=i;lyrBody.append(p)});
+  lyrBody.scrollTop=0;fitLyr();
+  synced?($('#lyrNote').textContent=''):tx($('#lyrNote'),kind==='radio'?'lyRadio':'lyPlain');
+}
+function nowTime(){if(!cur)return 0;if(cur.sc)return scPos+(scOn?(performance.now()-scAt)/1000:0);return audio.currentTime||0}
+function centerOn(p){lyrBody.scrollTo({top:p.offsetTop-lyrBody.clientHeight/2+p.offsetHeight/2,behavior:'smooth'})}
+(function loop(){
+  requestAnimationFrame(loop);
+  if(!lyr.synced||!lyr.lines.length||!$('#player').classList.contains('open'))return;
+  const L=lyr.lines,T=nowTime()+(+me.lyOff||0)+.2;
+  let i=-1,lo=0,hi=L.length-1;while(lo<=hi){const m=(lo+hi)>>1;if(L[m].t<=T){i=m;lo=m+1}else hi=m-1}
+  const els=lyrBody.children;
+  if(i!==lyr.idx){
+    for(const e of lyrBody.querySelectorAll('.ll.on'))e.classList.remove('on');
+    if(i>=0&&els[i]){els[i].classList.add('on');centerOn(els[i])}
+    lyr.idx=i;
+  }
+  if(i>=0&&me.lyFx==='karaoke'&&els[i]){const n=L[i+1]?Math.min(L[i+1].t-L[i].t,8):4;els[i].style.setProperty('--pg',Math.max(0,Math.min(100,(T-L[i].t)/n*100))+'%')}
+})();
+lyrBody.onclick=e=>{
+  const p=e.target.closest('.ll');if(!p||!lyr.synced||!cur)return;
+  const t=Math.max(0,lyr.lines[+p.dataset.i].t-(+me.lyOff||0));
+  if(cur.sc){if(scw)scw.seekTo(t*1000)}else if(cur.src){audio.currentTime=t}
+};
+
+/* --- singer picture --- */
+const abCache=new Map();let abTok=0,abFlip=0;
+async function artistImage(artist,title){
+  const a=(artist||'').trim();
+  if(me.abSrc!=='cover'&&a){
+    const k=a.toLowerCase();
+    if(abCache.has(k))return abCache.get(k);
+    let url=null;
+    const adb=await getJson('https://www.theaudiodb.com/api/v1/json/2/search.php?s='+encodeURIComponent(a)),x=adb&&adb.artists&&adb.artists[0];
+    if(x&&String(x.strArtist||'').toLowerCase()===k)url=x.strArtistFanart||x.strArtistFanart2||x.strArtistThumb||null;
+    if(!url){
+      const w=await getJson('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(a.replace(/ /g,'_')));
+      if(w&&w.type==='standard'&&/singer|musician|band|rapper|songwriter|vocalist|duo|group|disc jockey|composer|record producer|recording artist/i.test(w.description||''))
+        url=(w.originalimage&&w.originalimage.width<=2600?w.originalimage.source:(w.thumbnail&&w.thumbnail.source))||null;
+    }
+    if(url)abCache.set(k,url);
+    if(url)return url;
+  }
+  const q=[a,title].filter(Boolean).join(' ');if(!q)return null;
+  const d=await getJson('https://itunes.apple.com/search?entity=song&limit=1&term='+encodeURIComponent(q)),u=d&&d.results&&d.results[0]&&d.results[0].artworkUrl100;
+  return u?u.replace('100x100bb','1000x1000bb').replace('100x100','1000x1000'):null;
+}
+function setBg(url){
+  const tok=++abTok;
+  if(!url||me.abMode==='off'){app.classList.remove('hasart');return}
+  const im=new Image();
+  im.onload=()=>{if(tok!==abTok)return;app.style.setProperty('--abImg',`url("${url}")`);const L=$('#artBg').children;abFlip^=1;L[abFlip].style.backgroundImage=`url("${url}")`;L[abFlip].classList.add('on');L[abFlip^1].classList.remove('on');app.classList.add('hasart')};
+  im.onerror=()=>{if(tok===abTok)app.classList.remove('hasart')};
+  im.src=url;
+}
+async function bgFor(info){if(me.abMode==='off')return;const tok=abTok+1;setBg(await artistImage(info.canon||info.artist||info.alt,info.title))}
+
+/* --- what is playing now --- */
+function clearNow(k){lyr.tok++;nowInfo=null;$('#lyrTitle').textContent='';$('#npLine').hidden=true;lyrMsg(k);abTok++;app.classList.remove('hasart')}
+function setNow(title,artist,kind,dur,alt){
+  title=String(title||'').trim();artist=String(artist||'').trim();if(!title)return;
+  const key=kind+'|'+artist+'|'+title;
+  if(nowInfo&&nowInfo.key===key){if(dur&&!nowInfo.dur)nowInfo.dur=dur;return}
+  const info=nowInfo={key,title,artist,kind,dur,alt};
+  const tok=++lyr.tok;
+  $('#lyrTitle').textContent=[artist,title].filter(Boolean).join(' – ');lyrMsg('lyLooking');
+  if(kind==='radio'){const line=[artist,title].filter(Boolean).join(' – ');$('#npLine').hidden=false;$('#npLine').textContent='♪ '+line;if(cur)$('#mini small').textContent=line}
+  else $('#npLine').hidden=true;
+  findLyrics(info).then(res=>{
+    if(tok!==lyr.tok)return;
+    if(res){
+      info.canon=res.artistName;
+      $('#lyrTitle').textContent=[res.artistName,res.trackName].filter(Boolean).join(' – ');
+      if(res.instrumental&&!res.plainLyrics&&!res.syncedLyrics)lyrMsg('lyInst');
+      else if(res.syncedLyrics&&kind!=='radio'){const L=parseLrc(res.syncedLyrics);L.length?renderLyr(L,true,kind):renderLyr(String(res.plainLyrics||'').split('\n').map(x=>({text:x.trim()})),false,kind)}
+      else{const txt=res.plainLyrics||String(res.syncedLyrics||'').replace(/\[[^\]]*\]/g,'');renderLyr(txt.split(/\r?\n/).map(x=>({text:x.trim()})),false,kind)}
+    }else lyrMsg('lyNone');
+    bgFor(info);
+  });
+}
+
+/* --- radio: kuhaa ang ngalan sa kanta kung ipadala sa station --- */
+let songTimer,songStream,songJob=0;
+function stopSong(){songJob++;clearTimeout(songTimer);if(songStream){songStream.close();songStream=null}}
+const SONG_SRC=[
+  async u=>{const m=u.hostname.includes('radio.co')&&u.pathname.match(/\/(s[0-9a-f]{10})\//);return m?((await getJson(`https://public.radio.co/stations/${m[1]}/status`))||{}).current_track?.title:null},
+  async u=>{const j=await getJson(u.origin+'/status-json.xsl');const list=[(j&&j.icestats&&j.icestats.source)||[]].flat();
+    const path=x=>{try{return new URL(x.listenurl).pathname}catch(e){return''}};
+    const m=list.find(x=>path(x)===u.pathname)||(list.length===1?list[0]:null);return m&&m.title?(m.artist?m.artist+' - ':'')+m.title:null},
+  async u=>((await getJson(u.origin+'/stats?sid=1&json=1'))||{}).songtitle,
+  async u=>{
+    const c=new AbortController(),timer=setTimeout(()=>c.abort(),8000);
+    try{const reader=(await fetch(u.href,{headers:{'Icy-MetaData':'1'},signal:c.signal})).body.getReader(),dec=new TextDecoder();
+      let text='',size=0;
+      while(size<200000){const{value,done}=await reader.read();if(done)break;size+=value.length;text=text.slice(-600)+dec.decode(value,{stream:true});const m=text.match(/StreamTitle='(.*?)';/);if(m)return m[1]}
+      return null}catch(e){return null}finally{clearTimeout(timer);c.abort()}
+  }];
+function parseSong(raw,station){
+  const text=String(raw||'').replace(/\s+/g,' ').trim();
+  if(!text||text.length>160||/https?:|^[-\s]*$|^unknown/i.test(text)||text.toLowerCase()===station.name.toLowerCase())return null;
+  const cut=text.indexOf(' - ');
+  return cut>0?{artist:text.slice(0,cut).trim(),title:text.slice(cut+3).trim()}:{artist:'',title:text};
+}
+function startSong(station){
+  stopSong();const job=songJob;
+  const got=raw=>{if(job!==songJob)return false;const i=parseSong(raw,station);if(!i)return false;setNow(i.title,i.artist,'radio');return true};
+  let u;try{u=new URL(station.url)}catch(e){lyrMsg('lyNoInfo');return}
+  if(u.hostname.endsWith('zeno.fm')&&window.EventSource){
+    songStream=new EventSource('https://api.zeno.fm/mounts/metadata/subscribe/'+u.pathname.split('/').filter(Boolean)[0]);
+    songStream.onmessage=e=>{try{got(JSON.parse(e.data).streamTitle)}catch(_){}};
+    songTimer=setTimeout(()=>{if(job===songJob&&!nowInfo)lyrMsg('lyNoInfo')},10000);return;
+  }
+  let source=null,misses=0;
+  const poll=async()=>{
+    if(job!==songJob)return;
+    if(!audio.paused){
+      let found=false;
+      for(const fn of source?[source]:SONG_SRC){const raw=await fn(u);if(job!==songJob)return;if(got(raw)){source=fn;found=true;break}}
+      if(!found&&!source){if(!nowInfo)lyrMsg('lyNoInfo');if(++misses>=2)return}
+    }
+    songTimer=setTimeout(poll,source===SONG_SRC[3]?30000:15000);
+  };
+  songTimer=setTimeout(poll,800);
 }
 
 /* ---------- sound levels (0..1) ---------- */
@@ -1084,6 +1371,7 @@ function applyHero(){
   app.classList.toggle('photo',me.wall===-1&&!!me.custom);app.classList.toggle('noneon',!me.neonOn);
 }
 function apply(){
+  applyLyr();
   applyCursor();
   applyHero();
   applyFont();
@@ -1100,6 +1388,7 @@ function apply(){
   document.querySelectorAll('.sw').forEach((s,i)=>s.classList.toggle('on',i===me.wall));
 }
 function fillForm(){
+  fillLyr();
   for(const k of['curStyle','curColor','curSize','curGlow','hoverFx'])$('#'+k).value=me[k];$('#curTrail').checked=me.curTrail;
   for(const k of['hero1','hero2','hero3','shadeA'])$('#'+k).value=me[k];$('#neonOn').checked=me.neonOn;
   for(const k of STYLE)$('#'+k).value=me[k]||(k==='fcolor'?'#ffffff':me[k]);
